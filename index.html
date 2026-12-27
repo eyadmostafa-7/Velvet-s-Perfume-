@@ -42,12 +42,21 @@
       line-height: 1.6;
     }
 
+    .promo-bar {
+      background: var(--accent);
+      color: #120f0a;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 12px;
+    }
+
     header {
       position: sticky;
       top: 0;
       z-index: 20;
       backdrop-filter: blur(10px);
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
@@ -57,7 +66,7 @@
     .brand strong { font-size: 1.25rem; letter-spacing: 0.4px; }
     .brand span { font-size: 0.85rem; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, input, select { font: inherit; color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
 
     .btn {
       border: 1px solid var(--border);
@@ -86,7 +95,7 @@
       min-width: 210px;
     }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 18px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -119,15 +128,37 @@
       font-size: 1.1rem;
     }
 
-    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .title { margin: 0; font-size: 1.1rem; }
-    .muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
-    .price { font-weight: 700; color: var(--accent); font-size: 1.05rem; }
+    .title { margin: 0; font-size: 1.08rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .price { font-weight: 700; color: var(--accent); font-size: 1.05rem; white-space: nowrap; }
+
+    .sizes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .size-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .size-pill.active {
+      background: var(--accent);
+      color: #120f0a;
+      border-color: transparent;
+      font-weight: 700;
+    }
 
     .badge {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -141,9 +172,42 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
-      padding-top: 8px;
+      padding-top: 6px;
     }
 
+    /* FAQ & Policy Section */
+    .info-section {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h3 { margin: 0 0 10px; color: var(--accent); }
+    .info-card details {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+    }
+    .info-card details:last-child { border-bottom: none; }
+    .info-card summary { cursor: pointer; font-weight: 600; }
+    .info-card p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    footer {
+      margin-top: 36px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 18px 20px 28px;
+    }
+
+    /* Modals */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -158,7 +222,7 @@
 
     .panel {
       width: min(560px, 100%);
-      max-height: 88vh;
+      max-height: 90vh;
       overflow: auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -176,6 +240,29 @@
       border-bottom: 1px solid var(--border);
     }
     .qty-box { display: flex; align-items: center; gap: 6px; }
+
+    .form-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 9px;
+    }
+    .form-box input, .form-box textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
     .fallback-note {
       margin-bottom: 14px;
       padding: 10px 14px;
@@ -187,6 +274,10 @@
   </style>
 </head>
 <body class="dark">
+  <div class="promo-bar" id="promoBar">
+    شحن سريع خلال 2–5 أيام عمل لجميع المحافظات • متاح أحجام التستر 5ml للتجربة قبل الشراء
+  </div>
+
   <header>
     <div class="wrap nav">
       <div class="brand">
@@ -216,8 +307,48 @@
     </section>
 
     <section class="grid" id="grid"></section>
+
+    <!-- FAQ & Policy Section -->
+    <section class="info-section">
+      <div class="info-card">
+        <h3 id="faqHeading">الأسئلة الشائعة</h3>
+        <details open>
+          <summary id="q1">نوع الكحول المستخدم في تحضير العطور؟</summary>
+          <p id="a1">نستخدم كحول طبي نقي (إيثانول) بتركيز 96% للحفاظ على نقاء النوتات وثبات العطر وسلامة البشرة.</p>
+        </details>
+        <details>
+          <summary id="q2">هل تعتيق العطور ضروري؟</summary>
+          <p id="a2">العطر يعطي أداء ممتاز من أول استخدام، ومع التعتيق بيتحسن تدرج النوتات والثبات بشكل أوضح.</p>
+        </details>
+        <details>
+          <summary id="q3">مدة الشحن والتوصيل؟</summary>
+          <p id="a3">التوصيل متاح خلال 2 إلى 5 أيام عمل حسب المحافظة.</p>
+        </details>
+      </div>
+
+      <div class="info-card">
+        <h3 id="policyHeading">سياسة الاستبدال والشحن</h3>
+        <details open>
+          <summary id="p1Title">متى يمكن الاستبدال؟</summary>
+          <p id="p1Body">متاح طلب الاستبدال خلال 3 أيام من استلام الأوردر بشرط أن يكون الاستخدام للتجربة فقط (من 2 إلى 5 رشات).</p>
+        </details>
+        <details>
+          <summary id="p2Title">في حالة وجود تلف أو خطأ في الطلب</summary>
+          <p id="p2Body">نتحمل بالكامل تكاليف الشحن والاستبدال دون أي رسوم إضافية على العميل.</p>
+        </details>
+        <details>
+          <summary id="p3Title">التواصل والطلبات</summary>
+          <p id="p3Body">جميع الطلبات والاستفسارات تتم مباشرة عبر واتساب: 01070816474.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
+  <footer>
+    Velvet Perfume • جميع الحقوق محفوظة • واتساب الطلبات: 01070816474
+  </footer>
+
+  <!-- Cart Modal -->
   <div class="backdrop" id="cartBackdrop" aria-hidden="true">
     <div class="panel">
       <div class="row-between" style="margin-bottom:10px;">
@@ -225,16 +356,30 @@
         <button class="btn" id="closeCartBtn" type="button">✕</button>
       </div>
       <div id="cartItems"></div>
-      <div class="row-between" style="margin:14px 0;">
+      <div class="row-between" style="margin:12px 0;">
         <strong id="totalLabel">الإجمالي</strong>
         <strong id="totalValue">0 ج.م</strong>
       </div>
-      <button class="btn primary" id="whatsappBtn" type="button" style="width:100%;">
+
+      <!-- Shipping & Address Form -->
+      <div class="form-box">
+        <strong id="shippingTitle" style="font-size:0.95rem;">بيانات التوصيل والعنوان</strong>
+        <div class="form-row">
+          <input id="custName" type="text" placeholder="الاسم بالكامل *" />
+          <input id="custPhone" type="tel" placeholder="رقم الموبايل *" />
+        </div>
+        <input id="custCity" type="text" placeholder="المحافظة / المدينة *" />
+        <textarea id="custAddress" rows="2" placeholder="العنوان بالتفصيل (الشارع، رقم العمارة، الشقة) *"></textarea>
+        <input id="custNotes" type="text" placeholder="ملاحظات إضافية (اختياري)" />
+      </div>
+
+      <button class="btn primary" id="whatsappBtn" type="button" style="width:100%; margin-top:12px;">
         إتمام الطلب عبر واتساب (01070816474)
       </button>
     </div>
   </div>
 
+  <!-- Details Modal -->
   <div class="backdrop" id="detailsBackdrop" aria-hidden="true">
     <div class="panel" id="detailsPanel"></div>
   </div>
@@ -248,10 +393,14 @@
         name_ar: "إمبيريال فالي",
         name_en: "Imperial Valley",
         category: "woody",
-        price: 0,
-        size_ml: 50,
         inStock: true,
         image: "imperial-valley.jpg",
+        sizes: [
+          { label: "Tester 5ml", price: 90 },
+          { label: "30ml", price: 320 },
+          { label: "50ml", price: 450 },
+          { label: "100ml", price: 780 }
+        ],
         top_notes_ar: "برغموت، فلفل وردي، دافانا",
         top_notes_en: "Bergamot, Pink Pepper, Davana",
         heart_notes_ar: "عود، عنبر أبيض، إكليل الجبل",
@@ -266,10 +415,14 @@
         name_ar: "أوجان",
         name_en: "Oajan",
         category: "winter",
-        price: 0,
-        size_ml: 50,
         inStock: true,
         image: "oajan.jpg",
+        sizes: [
+          { label: "Tester 5ml", price: 90 },
+          { label: "30ml", price: 320 },
+          { label: "50ml", price: 450 },
+          { label: "100ml", price: 780 }
+        ],
         top_notes_ar: "قرفة، عسل، أوسمانثوس",
         top_notes_en: "Cinnamon, Honey, Osmanthus",
         heart_notes_ar: "عنبر، لابدانوم، بنزوين",
@@ -284,10 +437,14 @@
         name_ar: "روج ترافلجار إسبريت دي بارفان",
         name_en: "Rouge Trafalgar Esprit de Parfum",
         category: "floral",
-        price: 0,
-        size_ml: 50,
         inStock: true,
         image: "rouge-trafalgar.jpg",
+        sizes: [
+          { label: "Tester 5ml", price: 95 },
+          { label: "30ml", price: 350 },
+          { label: "50ml", price: 490 },
+          { label: "100ml", price: 840 }
+        ],
         top_notes_ar: "الكرز الناضج، الفلفل الوردي",
         top_notes_en: "Ripe Cherry, Pink Pepper",
         heart_notes_ar: "الورد البلغاري، الورد التركي",
@@ -299,13 +456,17 @@
       },
       {
         id: "bianco-latte",
-        name_ar: "بيانكو لاتيه",
+        name_ar": "بيانكو لاتيه",
         name_en: "Bianco Latte Giardini Di Toscana",
         category: "winter",
-        price: 0,
-        size_ml: 50,
         inStock: true,
         image: "bianco-latte.jpg",
+        sizes: [
+          { label: "Tester 5ml", price: 90 },
+          { label: "30ml", price: 320 },
+          { label: "50ml", price: 450 },
+          { label: "100ml", price: 780 }
+        ],
         top_notes_ar: "فانيليا، كراميل",
         top_notes_en: "Vanilla, Caramel",
         heart_notes_ar: "كومارين، عسل",
@@ -320,13 +481,30 @@
     let lang = "ar";
     let onlyFavs = false;
     let products = [];
-    let cart = JSON.parse(localStorage.getItem("velvet_cart") || "[]");
+    let selectedSizes = {};
+    let cart = JSON.parse(localStorage.getItem("velvet_cart_v2") || "[]");
     let favs = JSON.parse(localStorage.getItem("velvet_favs") || "[]");
 
     const el = (id) => document.getElementById(id);
 
+    function getSizes(p) {
+      if (Array.isArray(p.sizes) && p.sizes.length) return p.sizes;
+      return [{ label: (p.size_ml || 50) + "ml", price: p.price || 0 }];
+    }
+
+    function getActiveSizeIndex(p) {
+      const idx = selectedSizes[p.id];
+      const sizes = getSizes(p);
+      return (typeof idx === "number" && idx >= 0 && idx < sizes.length) ? idx : 0;
+    }
+
+    function setSize(productId, idx) {
+      selectedSizes[productId] = idx;
+      render();
+    }
+
     function saveState() {
-      localStorage.setItem("velvet_cart", JSON.stringify(cart));
+      localStorage.setItem("velvet_cart_v2", JSON.stringify(cart));
       localStorage.setItem("velvet_favs", JSON.stringify(favs));
     }
 
@@ -336,18 +514,30 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
       el("langBtn").textContent = lang === "ar" ? "EN" : "AR";
+      el("promoBar").textContent = t(
+        "شحن سريع خلال 2–5 أيام عمل لجميع المحافظات • متاح أحجام التستر 5ml للتجربة قبل الشراء",
+        "Fast shipping in 2–5 business days • 5ml Tester available to try before buying"
+      );
       el("brandSub").textContent = t("فيلفيت بيرفيوم • عطور مختارة", "Velvet Perfume • Signature Scents");
       el("searchInput").placeholder = t("ابحث عن عطر أو نوتة...", "Search perfume or note...");
       el("categorySelect").options[0].textContent = t("كل العطور", "All Perfumes");
       el("categorySelect").options[1].textContent = t("خشبي / شرقي", "Woody / Oriental");
       el("categorySelect").options[2].textContent = t("شتوي دافئ", "Winter Warm");
-      if (el("categorySelect").options[3]) el("categorySelect").options[3].textContent = t("زهري / فاكهي", "Floral / Fruity");
+      el("categorySelect").options[3].textContent = t("زهري / فاكهي", "Floral / Fruity");
       el("cartTitle").textContent = t("سلة الطلبات", "Order Cart");
       el("totalLabel").textContent = t("الإجمالي", "Total");
+      el("shippingTitle").textContent = t("بيانات التوصيل والعنوان", "Shipping & Address");
+      el("custName").placeholder = t("الاسم بالكامل *", "Full Name *");
+      el("custPhone").placeholder = t("رقم الموبايل *", "Phone Number *");
+      el("custCity").placeholder = t("المحافظة / المدينة *", "City / Governorate *");
+      el("custAddress").placeholder = t("العنوان بالتفصيل (الشارع، رقم العمارة، الشقة) *", "Detailed Address *");
+      el("custNotes").placeholder = t("ملاحظات إضافية (اختياري)", "Extra notes (optional)");
       el("whatsappBtn").textContent = t(
         "إتمام الطلب عبر واتساب (01070816474)",
         "Order via WhatsApp (01070816474)"
       );
+      el("faqHeading").textContent = t("الأسئلة الشائعة", "FAQ");
+      el("policyHeading").textContent = t("سياسة الاستبدال والشحن", "Shipping & Return Policy");
       render();
     }
 
@@ -357,19 +547,22 @@
       render();
     }
 
-    function addToCart(id) {
-      const item = products.find((p) => p.id === id);
-      if (!item || !item.inStock) return;
-      const found = cart.find((c) => c.id === id);
+    function addToCart(id, sizeIdx) {
+      const p = products.find((x) => x.id === id);
+      if (!p || !p.inStock) return;
+      const sizes = getSizes(p);
+      const s = sizes[sizeIdx ?? getActiveSizeIndex(p)];
+      const key = `${p.id}__${s.label}`;
+      const found = cart.find((c) => c.key === key);
       if (found) found.qty += 1;
-      else cart.push({ id: item.id, qty: 1 });
+      else cart.push({ key, id: p.id, sizeLabel: s.label, price: s.price, qty: 1 });
       saveState();
       updateHeaderCounts();
     }
 
-    function changeQty(id, delta) {
+    function changeQty(key, delta) {
       cart = cart
-        .map((c) => (c.id === id ? { ...c, qty: c.qty + delta } : c))
+        .map((c) => (c.key === key ? { ...c, qty: c.qty + delta } : c))
         .filter((c) => c.qty > 0);
       saveState();
       renderCart();
@@ -385,6 +578,9 @@
     function openDetails(id) {
       const p = products.find((x) => x.id === id);
       if (!p) return;
+      const sizes = getSizes(p);
+      const activeIdx = getActiveSizeIndex(p);
+      const activeSize = sizes[activeIdx];
       el("detailsPanel").innerHTML = `
         <div class="row-between" style="margin-bottom:10px;">
           <h3 style="margin:0;">${lang === "ar" ? p.name_ar : p.name_en}</h3>
@@ -394,8 +590,15 @@
         <p><strong>${t("المقدمة:", "Top:")}</strong> ${lang === "ar" ? p.top_notes_ar : p.top_notes_en}</p>
         <p><strong>${t("القلب:", "Heart:")}</strong> ${lang === "ar" ? p.heart_notes_ar : p.heart_notes_en}</p>
         <p><strong>${t("القاعدة:", "Base:")}</strong> ${lang === "ar" ? p.base_notes_ar : p.base_notes_en}</p>
+        <div class="sizes-row" style="margin:12px 0;">
+          ${sizes.map((s, idx) => `
+            <button type="button" class="size-pill ${idx === activeIdx ? "active" : ""}" onclick="setSize('${p.id}', ${idx}); openDetails('${p.id}')">
+              ${s.label} — ${s.price} ${t("ج.م", "EGP")}
+            </button>
+          `).join("")}
+        </div>
         <div class="row-between" style="margin-top:16px;">
-          <span class="price">${p.price} ${t("ج.م", "EGP")} • ${p.size_ml} ml</span>
+          <span class="price">${activeSize.price} ${t("ج.م", "EGP")} • ${activeSize.label}</span>
           <button class="btn primary" type="button" ${!p.inStock ? "disabled" : ""} id="modalAddBtn">
             ${p.inStock ? t("أضف للسلة", "Add to Cart") : t("غير متوفر", "Out of Stock")}
           </button>
@@ -406,7 +609,7 @@
       const addBtn = el("modalAddBtn");
       if (addBtn) {
         addBtn.onclick = () => {
-          addToCart(p.id);
+          addToCart(p.id, activeIdx);
           el("detailsBackdrop").classList.remove("open");
         };
       }
@@ -425,17 +628,17 @@
         .map((c) => {
           const p = products.find((x) => x.id === c.id);
           if (!p) return "";
-          total += p.price * c.qty;
+          total += c.price * c.qty;
           return `
             <div class="cart-item">
               <div>
                 <strong>${lang === "ar" ? p.name_ar : p.name_en}</strong>
-                <div class="muted">${p.size_ml} ml • ${p.price} ${t("ج.م", "EGP")}</div>
+                <div class="muted">${c.sizeLabel} • ${c.price} ${t("ج.م", "EGP")}</div>
               </div>
               <div class="qty-box">
-                <button class="btn" type="button" onclick="changeQty('${p.id}', -1)">-</button>
+                <button class="btn" type="button" onclick="changeQty('${c.key}', -1)">-</button>
                 <span>${c.qty}</span>
-                <button class="btn" type="button" onclick="changeQty('${p.id}', 1)">+</button>
+                <button class="btn" type="button" onclick="changeQty('${c.key}', 1)">+</button>
               </div>
             </div>
           `;
@@ -460,6 +663,9 @@
       el("grid").innerHTML = list
         .map((p) => {
           const isFav = favs.includes(p.id);
+          const sizes = getSizes(p);
+          const activeIdx = getActiveSizeIndex(p);
+          const activeSize = sizes[activeIdx];
           return `
             <article class="card">
               <div class="thumb-wrap" onclick="openDetails('${p.id}')">
@@ -471,14 +677,21 @@
               <div class="card-body">
                 <div class="row-between">
                   <h3 class="title">${lang === "ar" ? p.name_ar : p.name_en}</h3>
-                  <span class="price">${p.price} ${t("ج.م", "EGP")}</span>
+                  <span class="price">${activeSize.price} ${t("ج.م", "EGP")}</span>
                 </div>
-                <p class="muted">${p.size_ml} ml • ${lang === "ar" ? p.top_notes_ar : p.top_notes_en}</p>
+                <p class="muted">${lang === "ar" ? p.top_notes_ar : p.top_notes_en}</p>
+                <div class="sizes-row">
+                  ${sizes.map((s, idx) => `
+                    <button type="button" class="size-pill ${idx === activeIdx ? "active" : ""}" onclick="setSize('${p.id}', ${idx})">
+                      ${s.label}
+                    </button>
+                  `).join("")}
+                </div>
                 <span class="badge ${p.inStock ? "ok" : "out"}">
                   ${p.inStock ? t("متوفر", "In Stock") : t("غير متوفر", "Out of Stock")}
                 </span>
                 <div class="card-actions">
-                  <button class="btn primary" type="button" ${!p.inStock ? "disabled" : ""} onclick="addToCart('${p.id}')">
+                  <button class="btn primary" type="button" ${!p.inStock ? "disabled" : ""} onclick="addToCart('${p.id}', ${activeIdx})">
                     ${p.inStock ? t("أضف للسلة", "Add to Cart") : t("نفد", "Sold Out")}
                   </button>
                   <button class="btn" type="button" onclick="openDetails('${p.id}')">
@@ -494,21 +707,38 @@
 
     el("whatsappBtn").onclick = () => {
       if (!cart.length) return;
+      const name = el("custName").value.trim();
+      const phone = el("custPhone").value.trim();
+      const city = el("custCity").value.trim();
+      const address = el("custAddress").value.trim();
+      const notes = el("custNotes").value.trim();
+
+      if (!name || !phone || !city || !address) {
+        alert(t("من فضلك املأ الاسم ورقم الموبايل والمحافظة والعنوان بالتفصيل.", "Please fill in Name, Phone, City, and Address."));
+        return;
+      }
+
       const lines = cart.map((c) => {
         const p = products.find((x) => x.id === c.id);
-        return `- ${p.name_ar} (${p.size_ml}ml) × ${c.qty} = ${p.price * c.qty} ج.م`;
+        return `- ${p ? p.name_ar : c.id} (${c.sizeLabel}) × ${c.qty} = ${c.price * c.qty} ج.م`;
       });
-      const total = cart.reduce((s, c) => {
-        const p = products.find((x) => x.id === c.id);
-        return s + p.price * c.qty;
-      }, 0);
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+
       const msg = [
         "طلب جديد من Velvet Perfume",
         "----------------------",
         ...lines,
         "----------------------",
-        `الإجمالي: ${total} ج.م`
-      ].join("\n");
+        `الإجمالي: ${total} ج.م (قبل مصاريف الشحن)`,
+        "",
+        "بيانات التوصيل:",
+        `الاسم: ${name}`,
+        `الموبايل: ${phone}`,
+        `المحافظة/المدينة: ${city}`,
+        `العنوان: ${address}`,
+        notes ? `ملاحظات: ${notes}` : ""
+      ].filter(Boolean).join("\n");
+
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     };
 
