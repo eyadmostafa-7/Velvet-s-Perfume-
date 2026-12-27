@@ -354,6 +354,261 @@
       border: 1px solid var(--border);
       font-size: 0.88rem;
     }
+  
+    /* Dedicated Full-Page Checkout View */
+    .checkout-page {
+      display: none;
+      max-width: 1080px;
+      margin: 22px auto 40px;
+      padding: 0 20px;
+    }
+    .checkout-page.active { display: block; }
+    .store-view.hidden { display: none; }
+
+    .checkout-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .checkout-header-bar h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .checkout-layout { grid-template-columns: 1fr; }
+    }
+
+    .checkout-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .checkout-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .checkout-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .checkout-item:last-child { border-bottom: none; }
+    .checkout-item img {
+      width: 64px;
+      height: 76px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+    .checkout-item-info { flex: 1; min-width: 0; }
+    .checkout-item-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 2px; }
+    .checkout-item-meta { color: var(--muted); font-size: 0.84rem; }
+    .checkout-remove {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 4px;
+      text-decoration: underline;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 0.94rem;
+    }
+    .summary-row.total {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+  
+    /* Dedicated Full-Page Product Details View */
+    .product-page {
+      display: none;
+      max-width: 1080px;
+      margin: 22px auto 40px;
+      padding: 0 20px;
+    }
+    .product-page.active { display: block; }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 26px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 820px) {
+      .product-layout { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+    }
+
+    .product-media {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface-2);
+      aspect-ratio: 4 / 5;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info h1 {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      line-height: 1.15;
+    }
+    .product-price-big {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .product-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0 0 18px;
+      line-height: 1.75;
+    }
+
+    .notes-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px 0;
+      display: grid;
+      gap: 10px;
+    }
+    .notes-box h4 {
+      margin: 0 0 2px;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+    .note-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+      font-size: 0.9rem;
+      align-items: baseline;
+    }
+    .note-label { font-weight: 700; color: var(--text); }
+    .note-val { color: var(--muted); }
+
+    .product-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .product-cta-row .btn.primary {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+    }
+    .product-cta-row .btn {
+      padding: 12px 16px;
+    }
+
+  
+    /* Social Media Section */
+    .social-section {
+      max-width: 1160px;
+      margin: 42px auto 0;
+      padding: 0 20px;
+    }
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .social-card h3 {
+      margin: 0 0 6px;
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: 1.45rem;
+      color: var(--gold);
+    }
+    .social-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+    .social-btn.insta {
+      background: var(--accent);
+      color: #fff8f5;
+      border-color: transparent;
+    }
+    .social-btn.insta:hover {
+      background: var(--accent-strong);
+      transform: translateY(-2px);
+    }
+    .social-btn.soon {
+      opacity: 0.65;
+      cursor: default;
+    }
+
   </style>
 </head>
 <body>
@@ -363,7 +618,7 @@
 
   <header>
     <div class="wrap nav">
-      <div class="brand-row">
+      <div class="brand-row" style="cursor:pointer;" onclick="closeAllSubPages()">
         <img
           src="logo.jpg"
           alt="Velvet Perfume Logo"
@@ -384,7 +639,7 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap store-view" id="storeView">
     <section class="hero">
       <div class="hero-copy">
         <span class="hero-kicker" id="heroKicker">SIGNATURE FRAGRANCES</span>
@@ -455,42 +710,90 @@
     </section>
   </main>
 
+  <!-- Dedicated Full-Page Product Details View -->
+  <section class="product-page" id="productPage" aria-hidden="true">
+    <div class="checkout-header-bar">
+      <button class="btn" id="backFromProductBtn" type="button">← العودة للمتجر</button>
+      <button class="btn" id="shareProductTopBtn" type="button">🔗 مشاركة العطر</button>
+    </div>
+    <div id="productPageContent"></div>
+  </section>
+
+  <!-- Dedicated Full-Page Checkout / Cart View -->
+  <section class="checkout-page" id="checkoutPage" aria-hidden="true">
+    <div class="checkout-header-bar">
+      <button class="btn" id="backToStoreBtn" type="button">← العودة للتسوق</button>
+      <h2 id="checkoutTitle">إتمام الطلب والسلة</h2>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- Column 1: Cart Items -->
+      <div>
+        <div class="checkout-card">
+          <h3 id="cartItemsHeading">المنتجات في السلة</h3>
+          <div id="checkoutCartItems"></div>
+        </div>
+
+        <div class="checkout-card">
+          <h3 id="shippingCardTitle">بيانات التوصيل والعنوان</h3>
+          <div class="form-box" style="margin-top:0; padding-top:0; border-top:none;">
+            <div class="form-row">
+              <input id="custName" type="text" placeholder="الاسم بالكامل *" />
+              <input id="custPhone" type="tel" placeholder="رقم الموبايل *" />
+            </div>
+            <input id="custCity" type="text" placeholder="المحافظة / المدينة *" />
+            <textarea id="custAddress" rows="3" placeholder="العنوان بالتفصيل (الشارع، رقم العمارة، الشقة) *"></textarea>
+            <input id="custNotes" type="text" placeholder="ملاحظات إضافية (اختياري)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Order Summary -->
+      <div>
+        <div class="checkout-card" style="position: sticky; top: 92px;">
+          <h3 id="summaryHeading">ملخص الطلب</h3>
+          <div class="summary-row">
+            <span id="subtotalLabel">إجمالي المنتجات</span>
+            <span id="subtotalValue">0 ج.م</span>
+          </div>
+          <div class="summary-row">
+            <span id="shippingFeeLabel">الشحن</span>
+            <span id="shippingFeeValue" class="muted">يُحدد حسب المحافظة</span>
+          </div>
+          <div class="summary-row total">
+            <span id="totalLabel">الإجمالي النهائي</span>
+            <span id="totalValue">0 ج.م</span>
+          </div>
+          <button class="btn primary" id="whatsappBtn" type="button" style="width:100%; margin-top:14px; padding:12px 18px; font-size:0.98rem;">
+            تأكيد الطلب عبر واتساب (01070816474)
+          </button>
+          <p class="muted" id="checkoutHint" style="text-align:center; margin-top:10px; font-size:0.8rem;">
+            الدفع عند الاستلام • الشحن خلال 2–5 أيام عمل
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media Section -->
+  <section class="social-section" id="socialSection">
+    <div class="social-card">
+      <h3 id="socialHeading">تابعنا على السوشيال ميديا</h3>
+      <p id="socialSub">تواصل معنا واطلع على أحدث الإصدارات والعروض على حساباتنا الرسمية</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/velvets_perfume/" target="_blank" rel="noopener noreferrer" class="social-btn insta" id="instaBtn">
+          <span>📸</span>
+          <span id="instaLabel">إنستجرام: @velvets_perfume</span>
+        </a>
+        <span class="social-btn soon" id="fbSoon">فيسبوك — قريبًا</span>
+        <span class="social-btn soon" id="ttSoon">تيك توك — قريبًا</span>
+      </div>
+    </div>
+  </section>
+
   <footer>
     Velvet Perfume • جميع الحقوق محفوظة • واتساب الطلبات: 01070816474
   </footer>
-
-  <div class="backdrop" id="cartBackdrop" aria-hidden="true">
-    <div class="panel">
-      <div class="row-between" style="margin-bottom:10px;">
-        <h3 id="cartTitle" style="margin:0;">سلة الطلبات</h3>
-        <button class="btn" id="closeCartBtn" type="button">✕</button>
-      </div>
-      <div id="cartItems"></div>
-      <div class="row-between" style="margin:12px 0;">
-        <strong id="totalLabel">الإجمالي</strong>
-        <strong id="totalValue">0 ج.م</strong>
-      </div>
-
-      <div class="form-box">
-        <strong id="shippingTitle" style="font-size:0.95rem;">بيانات التوصيل والعنوان</strong>
-        <div class="form-row">
-          <input id="custName" type="text" placeholder="الاسم بالكامل *" />
-          <input id="custPhone" type="tel" placeholder="رقم الموبايل *" />
-        </div>
-        <input id="custCity" type="text" placeholder="المحافظة / المدينة *" />
-        <textarea id="custAddress" rows="2" placeholder="العنوان بالتفصيل (الشارع، رقم العمارة، الشقة) *"></textarea>
-        <input id="custNotes" type="text" placeholder="ملاحظات إضافية (اختياري)" />
-      </div>
-
-      <button class="btn primary" id="whatsappBtn" type="button" style="width:100%; margin-top:12px;">
-        إتمام الطلب عبر واتساب (01070816474)
-      </button>
-    </div>
-  </div>
-
-  <div class="backdrop" id="detailsBackdrop" aria-hidden="true">
-    <div class="panel" id="detailsPanel"></div>
-  </div>
 
   <script>
     const WHATSAPP_NUMBER = "201070816474";
@@ -658,17 +961,29 @@
       el("sortSelect").options[1].textContent = t("السعر: الأقل للأعلى", "Price: Low to High");
       el("sortSelect").options[2].textContent = t("السعر: الأعلى للأقل", "Price: High to Low");
       el("inStockLabel").textContent = t("المتوفر فقط", "In stock only");
-      el("cartTitle").textContent = t("سلة الطلبات", "Order Cart");
-      el("totalLabel").textContent = t("الإجمالي", "Total");
-      el("shippingTitle").textContent = t("بيانات التوصيل والعنوان", "Shipping & Address");
+      el("backToStoreBtn").textContent = t("← العودة للتسوق", "← Back to Shop");
+      el("checkoutTitle").textContent = t("إتمام الطلب والسلة", "Checkout & Order Cart");
+      el("cartItemsHeading").textContent = t("المنتجات في السلة", "Items in Your Cart");
+      el("shippingCardTitle").textContent = t("بيانات التوصيل والعنوان", "Shipping & Address");
+      el("summaryHeading").textContent = t("ملخص الطلب", "Order Summary");
+      el("subtotalLabel").textContent = t("إجمالي المنتجات", "Subtotal");
+      el("shippingFeeLabel").textContent = t("الشحن", "Shipping");
+      el("shippingFeeValue").textContent = t("يُحدد حسب المحافظة", "Calculated by city");
+      el("checkoutHint").textContent = t("الدفع عند الاستلام • الشحن خلال 2–5 أيام عمل", "Cash on Delivery • Shipping in 2–5 business days");
+      el("totalLabel").textContent = t("الإجمالي النهائي", "Total");
       el("custName").placeholder = t("الاسم بالكامل *", "Full Name *");
       el("custPhone").placeholder = t("رقم الموبايل *", "Phone Number *");
       el("custCity").placeholder = t("المحافظة / المدينة *", "City / Governorate *");
       el("custAddress").placeholder = t("العنوان بالتفصيل (الشارع، رقم العمارة، الشقة) *", "Detailed Address *");
       el("custNotes").placeholder = t("ملاحظات إضافية (اختياري)", "Extra notes (optional)");
-      el("whatsappBtn").textContent = t("إتمام الطلب عبر واتساب (01070816474)", "Order via WhatsApp (01070816474)");
+      el("whatsappBtn").textContent = t("تأكيد الطلب عبر واتساب (01070816474)", "Confirm Order via WhatsApp (01070816474)");
       el("faqHeading").textContent = t("الأسئلة الشائعة", "FAQ");
       el("policyHeading").textContent = t("سياسة الاستبدال والشحن", "Shipping & Return Policy");
+      el("socialHeading").textContent = t("تابعنا على السوشيال ميديا", "Follow Us on Social Media");
+      el("socialSub").textContent = t("تواصل معنا واطلع على أحدث الإصدارات والعروض على حساباتنا الرسمية", "Stay updated with our latest releases and offers on our official channels");
+      el("instaLabel").textContent = t("إنستجرام: @velvets_perfume", "Instagram: @velvets_perfume");
+      el("fbSoon").textContent = t("فيسبوك — قريبًا", "Facebook — Coming Soon");
+      el("ttSoon").textContent = t("تيك توك — قريبًا", "TikTok — Coming Soon");
       render();
     }
 
@@ -706,50 +1021,167 @@
       el("favFilterBtn").textContent = `${onlyFavs ? "♥" : "♡"} (${favs.length})`;
     }
 
-    function openDetails(id) {
+    let currentProductId = null;
+
+    function shareProduct(id) {
       const p = products.find((x) => x.id === id);
       if (!p) return;
       const sizes = getSizes(p);
-      const activeIdx = getActiveSizeIndex(p);
-      const activeSize = sizes[activeIdx];
-      el("detailsPanel").innerHTML = `
-        <div class="row-between" style="margin-bottom:10px;">
-          <h3 style="margin:0;">${lang === "ar" ? p.name_ar : p.name_en}</h3>
-          <button class="btn" id="closeDetailsBtn" type="button">✕</button>
-        </div>
-        <p class="muted">${lang === "ar" ? p.description_ar : p.description_en}</p>
-        <p><strong>${t("المقدمة:", "Top:")}</strong> ${lang === "ar" ? p.top_notes_ar : p.top_notes_en}</p>
-        <p><strong>${t("القلب:", "Heart:")}</strong> ${lang === "ar" ? p.heart_notes_ar : p.heart_notes_en}</p>
-        <p><strong>${t("القاعدة:", "Base:")}</strong> ${lang === "ar" ? p.base_notes_ar : p.base_notes_en}</p>
-        <div class="sizes-row" style="margin:12px 0;">
-          ${sizes.map((s, idx) => `
-            <button type="button" class="size-pill ${idx === activeIdx ? "active" : ""}" onclick="setSize('${p.id}', ${idx}); openDetails('${p.id}')">
-              ${s.label} — ${s.price} ${t("ج.م", "EGP")}
-            </button>
-          `).join("")}
-        </div>
-        <div class="row-between" style="margin-top:16px;">
-          <span class="price">${activeSize.price} ${t("ج.م", "EGP")} • ${activeSize.label}</span>
-          <button class="btn primary" type="button" ${!p.inStock ? "disabled" : ""} id="modalAddBtn">
-            ${p.inStock ? t("أضف للسلة", "Add to Cart") : t("غير متوفر", "Out of Stock")}
-          </button>
-        </div>
-      `;
-      el("detailsBackdrop").classList.add("open");
-      el("closeDetailsBtn").onclick = () => el("detailsBackdrop").classList.remove("open");
-      const addBtn = el("modalAddBtn");
-      if (addBtn) {
-        addBtn.onclick = () => {
-          addToCart(p.id, activeIdx);
-          el("detailsBackdrop").classList.remove("open");
-        };
+      const s = sizes[getActiveSizeIndex(p)];
+      const title = lang === "ar" ? p.name_ar : p.name_en;
+      const baseUrl = window.location.href.split("#")[0];
+      const url = `${baseUrl}#product=${encodeURIComponent(p.id)}`;
+      const text = lang === "ar"
+        ? `شوف عطر ${title} (${s.label} - ${s.price} ج.م) من Velvet Perfume`
+        : `Check out ${title} (${s.label} - ${s.price} EGP) from Velvet Perfume`;
+
+      if (navigator.share) {
+        navigator.share({ title, text, url }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`${text}\n${url}`).then(() => {
+          alert(t("تم نسخ رابط العطر للمشاركة!", "Product link copied to clipboard!"));
+        }).catch(() => {
+          prompt(t("انسخ رابط العطر:", "Copy product link:"), url);
+        });
+      } else {
+        prompt(t("انسخ رابط العطر:", "Copy product link:"), url);
       }
     }
 
+    function openDetails(id) {
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+      currentProductId = p.id;
+      const sizes = getSizes(p);
+      const activeIdx = getActiveSizeIndex(p);
+      const activeSize = sizes[activeIdx];
+      const isFav = favs.includes(p.id);
+      const name = lang === "ar" ? p.name_ar : p.name_en;
+      const desc = lang === "ar" ? p.description_ar : p.description_en;
+
+      el("backFromProductBtn").textContent = t("← العودة للمتجر", "← Back to Shop");
+      el("shareProductTopBtn").textContent = t("🔗 مشاركة العطر", "🔗 Share Perfume");
+      el("shareProductTopBtn").onclick = () => shareProduct(p.id);
+
+      el("productPageContent").innerHTML = `
+        <div class="product-layout">
+          <div class="product-media">
+            <img src="${p.image}" alt="${p.name_en}" onerror="this.style.opacity='0.25'" />
+            <button class="fav-btn" type="button" onclick="toggleFav('${p.id}'); openDetails('${p.id}')">
+              ${isFav ? "♥" : "♡"}
+            </button>
+          </div>
+          <div class="product-info">
+            <span class="badge ${p.inStock ? "ok" : "out"}" style="margin-bottom:8px;">
+              ${p.inStock ? t("متوفر الآن", "In Stock") : t("نفدت الكمية", "Sold Out")}
+            </span>
+            <h1>${name}</h1>
+            <div class="product-price-big">${activeSize.price} ${t("ج.م", "EGP")} <span class="muted" style="font-size:0.9rem; font-weight:400;">/ ${activeSize.label}</span></div>
+            <p class="product-desc">${desc}</p>
+
+            <div style="margin-bottom:8px; font-weight:700; font-size:0.92rem;">${t("اختر الحجم:", "Select Size:")}</div>
+            <div class="sizes-row" style="margin-bottom:14px;">
+              ${sizes.map((s, idx) => `
+                <button type="button" class="size-pill ${idx === activeIdx ? "active" : ""}" style="padding:7px 14px; font-size:0.86rem;" onclick="setSize('${p.id}', ${idx}); openDetails('${p.id}')">
+                  ${s.label} — ${s.price} ${t("ج.م", "EGP")}
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="notes-box">
+              <h4>${t("هرم النوتات العطرية", "Fragrance Notes")}</h4>
+              <div class="note-row">
+                <span class="note-label">${t("المقدمة:", "Top:")}</span>
+                <span class="note-val">${lang === "ar" ? p.top_notes_ar : p.top_notes_en}</span>
+              </div>
+              <div class="note-row">
+                <span class="note-label">${t("القلب:", "Heart:")}</span>
+                <span class="note-val">${lang === "ar" ? p.heart_notes_ar : p.heart_notes_en}</span>
+              </div>
+              <div class="note-row">
+                <span class="note-label">${t("القاعدة:", "Base:")}</span>
+                <span class="note-val">${lang === "ar" ? p.base_notes_ar : p.base_notes_en}</span>
+              </div>
+            </div>
+
+            <div class="product-cta-row">
+              <button class="btn primary" type="button" ${!p.inStock ? "disabled" : ""} id="productAddBtn">
+                ${p.inStock ? t("🛒 أضف للسلة", "🛒 Add to Cart") : t("نفدت الكمية", "Sold Out")}
+              </button>
+              <button class="btn" type="button" onclick="shareProduct('${p.id}')">
+                ${t("🔗 مشاركة", "🔗 Share")}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const addBtn = el("productAddBtn");
+      if (addBtn) {
+        addBtn.onclick = () => {
+          addToCart(p.id, activeIdx);
+          addBtn.textContent = t("✓ تمت الإضافة للسلة", "✓ Added to Cart");
+          setTimeout(() => {
+            if (el("productAddBtn")) el("productAddBtn").textContent = t("🛒 أضف للسلة", "🛒 Add to Cart");
+          }, 1200);
+        };
+      }
+
+      el("storeView").classList.add("hidden");
+      el("checkoutPage").classList.remove("active");
+      el("checkoutPage").setAttribute("aria-hidden", "true");
+      el("productPage").classList.add("active");
+      el("productPage").setAttribute("aria-hidden", "false");
+      window.location.hash = `product=${encodeURIComponent(p.id)}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeAllSubPages() {
+      currentProductId = null;
+      el("productPage").classList.remove("active");
+      el("productPage").setAttribute("aria-hidden", "true");
+      el("checkoutPage").classList.remove("active");
+      el("checkoutPage").setAttribute("aria-hidden", "true");
+      el("storeView").classList.remove("hidden");
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function removeFromCart(key) {
+      cart = cart.filter((c) => c.key !== key);
+      saveState();
+      renderCart();
+      updateHeaderCounts();
+    }
+
+    function openCheckoutPage() {
+      renderCart();
+      el("storeView").classList.add("hidden");
+      el("productPage").classList.remove("active");
+      el("productPage").setAttribute("aria-hidden", "true");
+      el("checkoutPage").classList.add("active");
+      el("checkoutPage").setAttribute("aria-hidden", "false");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeCheckoutPage() {
+      el("checkoutPage").classList.remove("active");
+      el("checkoutPage").setAttribute("aria-hidden", "true");
+      el("storeView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function renderCart() {
-      const box = el("cartItems");
+      const box = el("checkoutCartItems");
       if (!cart.length) {
-        box.innerHTML = `<p class="muted">${t("السلة فارغة.", "Your cart is empty.")}</p>`;
+        box.innerHTML = `
+          <div style="text-align:center; padding:24px 0;">
+            <p class="muted" style="margin-bottom:12px;">${t("السلة فارغة حاليًا.", "Your cart is currently empty.")}</p>
+            <button class="btn primary" type="button" onclick="closeAllSubPages()">${t("تصفح العطور", "Browse Perfumes")}</button>
+          </div>`;
+        el("subtotalValue").textContent = `0 ${t("ج.م", "EGP")}`;
         el("totalValue").textContent = `0 ${t("ج.م", "EGP")}`;
         return;
       }
@@ -759,23 +1191,27 @@
         .map((c) => {
           const p = products.find((x) => x.id === c.id);
           if (!p) return "";
-          total += c.price * c.qty;
+          const lineTotal = c.price * c.qty;
+          total += lineTotal;
           return `
-            <div class="cart-item">
-              <div>
-                <strong>${lang === "ar" ? p.name_ar : p.name_en}</strong>
-                <div class="muted">${c.sizeLabel} • ${c.price} ${t("ج.م", "EGP")}</div>
+            <div class="checkout-item">
+              <img src="${p.image}" alt="${p.name_en}" onerror="this.style.opacity='0.25'" />
+              <div class="checkout-item-info">
+                <div class="checkout-item-title">${lang === "ar" ? p.name_ar : p.name_en}</div>
+                <div class="checkout-item-meta">${c.sizeLabel} • ${c.price} ${t("ج.م", "EGP")}</div>
+                <button class="checkout-remove" type="button" onclick="removeFromCart('${c.key}')">${t("حذف", "Remove")}</button>
               </div>
               <div class="qty-box">
-                <button class="btn" type="button" onclick="changeQty('${c.key}', -1)">-</button>
-                <span>${c.qty}</span>
-                <button class="btn" type="button" onclick="changeQty('${c.key}', 1)">+</button>
+                <button class="btn" type="button" style="padding:5px 11px;" onclick="changeQty('${c.key}', -1)">-</button>
+                <span style="min-width:18px; text-align:center; font-weight:700;">${c.qty}</span>
+                <button class="btn" type="button" style="padding:5px 11px;" onclick="changeQty('${c.key}', 1)">+</button>
               </div>
             </div>
           `;
         })
         .join("");
 
+      el("subtotalValue").textContent = `${total} ${t("ج.م", "EGP")}`;
       el("totalValue").textContent = `${total} ${t("ج.م", "EGP")}`;
     }
 
@@ -883,16 +1319,15 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     };
 
-    el("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); };
+    el("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); if (currentProductId) openDetails(currentProductId); };
     el("themeBtn").onclick = () => {
       document.body.classList.toggle("dark");
       el("themeBtn").textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
     };
     el("favFilterBtn").onclick = () => { onlyFavs = !onlyFavs; render(); };
-    el("openCartBtn").onclick = () => { renderCart(); el("cartBackdrop").classList.add("open"); };
-    el("closeCartBtn").onclick = () => el("cartBackdrop").classList.remove("open");
-    el("cartBackdrop").onclick = (e) => { if (e.target === el("cartBackdrop")) el("cartBackdrop").classList.remove("open"); };
-    el("detailsBackdrop").onclick = (e) => { if (e.target === el("detailsBackdrop")) el("detailsBackdrop").classList.remove("open"); };
+    el("openCartBtn").onclick = openCheckoutPage;
+    el("backToStoreBtn").onclick = closeAllSubPages;
+    el("backFromProductBtn").onclick = closeAllSubPages;
     el("searchInput").oninput = render;
     el("sortSelect").onchange = render;
     el("inStockOnly").onchange = render;
@@ -907,6 +1342,10 @@
         if (Array.isArray(data) && data.length) {
           products = data;
           render();
+        }
+        if (window.location.hash.startsWith("#product=")) {
+          const pid = decodeURIComponent(window.location.hash.replace("#product=", ""));
+          if (products.some((x) => x.id === pid)) openDetails(pid);
         }
       } catch {
         el("notice").style.display = "block";
