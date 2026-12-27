@@ -34,5 +34,41 @@
     "base_notes_en": "Vanilla, Tonka Bean, Patchouli, Davana",
     "description_ar": "دفء يُحسّ وفخامة لا تُنسى بلمسة شتوية غنية.",
     "description_en": "An oriental winter signature."
+  },
+  {
+    "id": "rouge-trafalgar-esprit",
+    "name_ar": "روج ترافلجار إسبريت دي بارفان",
+    "name_en": "Rouge Trafalgar Esprit de Parfum",
+    "category": "floral",
+    "price": 0,
+    "size_ml": 50,
+    "inStock": true,
+    "image": "images/rouge-trafalgar.jpg",
+    "top_notes_ar": "الكرز الناضج، الفلفل الوردي",
+    "top_notes_en": "Ripe Cherry, Pink Pepper",
+    "heart_notes_ar": "الورد البلغاري، الورد التركي",
+    "heart_notes_en": "Bulgarian Rose, Turkish Rose",
+    "base_notes_ar": "الفواكه الحمراء المغربية",
+    "base_notes_en": "Moroccan Red Fruits",
+    "description_ar": "عمق زهري فاخر ومخملي بلمسة فاكهية قوية للجنسين.",
+    "description_en": "A rich floral unisex esprit de parfum."
+  },
+  {
+    "id": "bianco-latte",
+    "name_ar": "بيانكو لاتيه",
+    "name_en": "Bianco Latte Giardini Di Toscana",
+    "category": "winter",
+    "price": 0,
+    "size_ml": 50,
+    "inStock": true,
+    "image": "images/bianco-latte.jpg",
+    "top_notes_ar": "فانيليا، كراميل",
+    "top_notes_en": "Vanilla, Caramel",
+    "heart_notes_ar": "كومارين، عسل",
+    "heart_notes_en": "Coumarin, Honey",
+    "base_notes_ar": "فانيليا، مسك أبيض",
+    "base_notes_en": "Vanilla, White Musk",
+    "description_ar": "عطر شرقي دافئ للجنسين بتوقيع سيلفيا مارتينيلي.",
+    "description_en": "An oriental unisex signature by Silvia Martinelli."
   }
 ]
