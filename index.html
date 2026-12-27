@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Perfume | فيلفيت بيرفيوم</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --surface-2: #efeae0;
+      --text: #181613;
+      --muted: #665f55;
+      --accent: #a67c37;
+      --accent-strong: #876022;
+      --border: rgba(24, 22, 19, 0.12);
+      --danger: #b42318;
+      --ok: #157347;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    body.dark {
+      --bg: #0f0d0b;
+      --surface: #181512;
+      --surface-2: #221d18;
+      --text: #f5efe6;
+      --muted: #b8ad9e;
+      --accent: #d4a857;
+      --accent-strong: #e3bc6e;
+      --border: rgba(245, 239, 230, 0.14);
+      --danger: #f97066;
+      --ok: #47cd89;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-size: 1.25rem; letter-spacing: 0.4px; }
+    .brand span { font-size: 0.85rem; color: var(--muted); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, input, select { font: inherit; color: inherit; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      color: #120f0a;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .btn.primary:hover { background: var(--accent-strong); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+    .toolbar input, .toolbar select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      min-width: 210px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--surface-2);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .title { margin: 0; font-size: 1.1rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .price { font-weight: 700; color: var(--accent); font-size: 1.05rem; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+    .badge.ok { color: var(--ok); }
+    .badge.out { color: var(--danger); }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding-top: 8px;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+
+    .panel {
+      width: min(560px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .fallback-note {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body class="dark">
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <strong id="brandTitle">Velvet Perfume</strong>
+        <span id="brandSub">فيلفيت بيرفيوم • عطور مختارة</span>
+      </div>
+      <div class="actions">
+        <button class="btn" id="langBtn" type="button">EN</button>
+        <button class="btn" id="themeBtn" type="button">☀️</button>
+        <button class="btn" id="favFilterBtn" type="button">❤️ (0)</button>
+        <button class="btn primary" id="openCartBtn" type="button">🛒 (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="notice" class="fallback-note" style="display:none;"></div>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="ابحث عن عطر أو نوتة..." />
+      <select id="categorySelect">
+        <option value="all">كل العطور</option>
+        <option value="woody">خشبي / شرقي</option>
+        <option value="winter">شتوي دافئ</option>
+      </select>
+    </section>
+
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <div class="backdrop" id="cartBackdrop" aria-hidden="true">
+    <div class="panel">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 id="cartTitle" style="margin:0;">سلة الطلبات</h3>
+        <button class="btn" id="closeCartBtn" type="button">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="row-between" style="margin:14px 0;">
+        <strong id="totalLabel">الإجمالي</strong>
+        <strong id="totalValue">0 ج.م</strong>
+      </div>
+      <button class="btn primary" id="whatsappBtn" type="button" style="width:100%;">
+        إتمام الطلب عبر واتساب (01070816474)
+      </button>
+    </div>
+  </div>
+
+  <div class="backdrop" id="detailsBackdrop" aria-hidden="true">
+    <div class="panel" id="detailsPanel"></div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201070816474";
+
+    const FALLBACK_PRODUCTS = [
+      {
+        id: "imperial-valley",
+        name_ar: "إمبيريال فالي",
+        name_en: "Imperial Valley",
+        category: "woody",
+        price: 0,
+        size_ml: 50,
+        inStock: true,
+        image: "images/imperial-valley.jpg",
+        top_notes_ar: "برغموت، فلفل وردي، دافانا",
+        top_notes_en: "Bergamot, Pink Pepper, Davana",
+        heart_notes_ar: "عود، عنبر أبيض، إكليل الجبل",
+        heart_notes_en: "Oud, White Amber, Rosemary",
+        base_notes_ar: "جلد، مسك، فيتيفر هايتي",
+        base_notes_en: "Leather, Musk, Haitian Vetiver",
+        description_ar: "عطر يترك أثرًا واضحًا بحضور متوازن بين الانتعاش والعمق.",
+        description_en: "A fragrance that leaves an impression."
+      },
+      {
+        id: "oajan",
+        name_ar: "أوجان",
+        name_en: "Oajan",
+        category: "winter",
+        price: 0,
+        size_ml: 50,
+        inStock: true,
+        image: "images/oajan.jpg",
+        top_notes_ar: "قرفة، عسل، أوسمانثوس",
+        top_notes_en: "Cinnamon, Honey, Osmanthus",
+        heart_notes_ar: "عنبر، لابدانوم، بنزوين",
+        heart_notes_en: "Amber, Labdanum, Benzoin",
+        base_notes_ar: "فانيليا، حبوب التونكا، باتشولي، دافانا",
+        base_notes_en: "Vanilla, Tonka Bean, Patchouli, Davana",
+        description_ar": "دفء يُحسّ وفخامة لا تُنسى بلمسة شتوية غنية.",
+        description_en: "An oriental winter signature."
+      }
+    ];
+
+    let lang = "ar";
+    let onlyFavs = false;
+    let products = [];
+    let cart = JSON.parse(localStorage.getItem("velvet_cart") || "[]");
+    let favs = JSON.parse(localStorage.getItem("velvet_favs") || "[]");
+
+    const el = (id) => document.getElementById(id);
+
+    function saveState() {
+      localStorage.setItem("velvet_cart", JSON.stringify(cart));
+      localStorage.setItem("velvet_favs", JSON.stringify(favs));
+    }
+
+    function t(ar, en) { return lang === "ar" ? ar : en; }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      el("langBtn").textContent = lang === "ar" ? "EN" : "AR";
+      el("brandSub").textContent = t("فيلفيت بيرفيوم • عطور مختارة", "Velvet Perfume • Signature Scents");
+      el("searchInput").placeholder = t("ابحث عن عطر أو نوتة...", "Search perfume or note...");
+      el("categorySelect").options[0].textContent = t("كل العطور", "All Perfumes");
+      el("categorySelect").options[1].textContent = t("خشبي / شرقي", "Woody / Oriental");
+      el("categorySelect").options[2].textContent = t("شتوي دافئ", "Winter Warm");
+      el("cartTitle").textContent = t("سلة الطلبات", "Order Cart");
+      el("totalLabel").textContent = t("الإجمالي", "Total");
+      el("whatsappBtn").textContent = t(
+        "إتمام الطلب عبر واتساب (01070816474)",
+        "Order via WhatsApp (01070816474)"
+      );
+      render();
+    }
+
+    function toggleFav(id) {
+      favs = favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id];
+      saveState();
+      render();
+    }
+
+    function addToCart(id) {
+      const item = products.find((p) => p.id === id);
+      if (!item || !item.inStock) return;
+      const found = cart.find((c) => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id: item.id, qty: 1 });
+      saveState();
+      updateHeaderCounts();
+    }
+
+    function changeQty(id, delta) {
+      cart = cart
+        .map((c) => (c.id === id ? { ...c, qty: c.qty + delta } : c))
+        .filter((c) => c.qty > 0);
+      saveState();
+      renderCart();
+      updateHeaderCounts();
+    }
+
+    function updateHeaderCounts() {
+      const qtySum = cart.reduce((s, c) => s + c.qty, 0);
+      el("openCartBtn").textContent = `🛒 (${qtySum})`;
+      el("favFilterBtn").textContent = `${onlyFavs ? "💛" : "❤️"} (${favs.length})`;
+    }
+
+    function openDetails(id) {
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+      el("detailsPanel").innerHTML = `
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3 style="margin:0;">${lang === "ar" ? p.name_ar : p.name_en}</h3>
+          <button class="btn" id="closeDetailsBtn" type="button">✕</button>
+        </div>
+        <p class="muted">${lang === "ar" ? p.description_ar : p.description_en}</p>
+        <p><strong>${t("المقدمة:", "Top:")}</strong> ${lang === "ar" ? p.top_notes_ar : p.top_notes_en}</p>
+        <p><strong>${t("القلب:", "Heart:")}</strong> ${lang === "ar" ? p.heart_notes_ar : p.heart_notes_en}</p>
+        <p><strong>${t("القاعدة:", "Base:")}</strong> ${lang === "ar" ? p.base_notes_ar : p.base_notes_en}</p>
+        <div class="row-between" style="margin-top:16px;">
+          <span class="price">${p.price} ${t("ج.م", "EGP")} • ${p.size_ml} ml</span>
+          <button class="btn primary" type="button" ${!p.inStock ? "disabled" : ""} id="modalAddBtn">
+            ${p.inStock ? t("أضف للسلة", "Add to Cart") : t("غير متوفر", "Out of Stock")}
+          </button>
+        </div>
+      `;
+      el("detailsBackdrop").classList.add("open");
+      el("closeDetailsBtn").onclick = () => el("detailsBackdrop").classList.remove("open");
+      const addBtn = el("modalAddBtn");
+      if (addBtn) {
+        addBtn.onclick = () => {
+          addToCart(p.id);
+          el("detailsBackdrop").classList.remove("open");
+        };
+      }
+    }
+
+    function renderCart() {
+      const box = el("cartItems");
+      if (!cart.length) {
+        box.innerHTML = `<p class="muted">${t("السلة فارغة.", "Your cart is empty.")}</p>`;
+        el("totalValue").textContent = `0 ${t("ج.م", "EGP")}`;
+        return;
+      }
+
+      let total = 0;
+      box.innerHTML = cart
+        .map((c) => {
+          const p = products.find((x) => x.id === c.id);
+          if (!p) return "";
+          total += p.price * c.qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <strong>${lang === "ar" ? p.name_ar : p.name_en}</strong>
+                <div class="muted">${p.size_ml} ml • ${p.price} ${t("ج.م", "EGP")}</div>
+              </div>
+              <div class="qty-box">
+                <button class="btn" type="button" onclick="changeQty('${p.id}', -1)">-</button>
+                <span>${c.qty}</span>
+                <button class="btn" type="button" onclick="changeQty('${p.id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      el("totalValue").textContent = `${total} ${t("ج.م", "EGP")}`;
+    }
+
+    function render() {
+      updateHeaderCounts();
+      const q = el("searchInput").value.trim().toLowerCase();
+      const cat = el("categorySelect").value;
+
+      const list = products.filter((p) => {
+        if (onlyFavs && !favs.includes(p.id)) return false;
+        if (cat !== "all" && p.category !== cat) return false;
+        const hay = `${p.name_ar} ${p.name_en} ${p.top_notes_ar} ${p.heart_notes_ar} ${p.base_notes_ar}`.toLowerCase();
+        return !q || hay.includes(q);
+      });
+
+      el("grid").innerHTML = list
+        .map((p) => {
+          const isFav = favs.includes(p.id);
+          return `
+            <article class="card">
+              <div class="thumb-wrap" onclick="openDetails('${p.id}')">
+                <img src="${p.image}" alt="${p.name_en}" onerror="this.style.opacity='0.25'" />
+                <button class="fav-btn" type="button" onclick="event.stopPropagation(); toggleFav('${p.id}')">
+                  ${isFav ? "❤️" : "🤍"}
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="row-between">
+                  <h3 class="title">${lang === "ar" ? p.name_ar : p.name_en}</h3>
+                  <span class="price">${p.price} ${t("ج.م", "EGP")}</span>
+                </div>
+                <p class="muted">${p.size_ml} ml • ${lang === "ar" ? p.top_notes_ar : p.top_notes_en}</p>
+                <span class="badge ${p.inStock ? "ok" : "out"}">
+                  ${p.inStock ? t("متوفر", "In Stock") : t("غير متوفر", "Out of Stock")}
+                </span>
+                <div class="card-actions">
+                  <button class="btn primary" type="button" ${!p.inStock ? "disabled" : ""} onclick="addToCart('${p.id}')">
+                    ${p.inStock ? t("أضف للسلة", "Add to Cart") : t("نفد", "Sold Out")}
+                  </button>
+                  <button class="btn" type="button" onclick="openDetails('${p.id}')">
+                    ${t("النوتات", "Notes")}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    el("whatsappBtn").onclick = () => {
+      if (!cart.length) return;
+      const lines = cart.map((c) => {
+        const p = products.find((x) => x.id === c.id);
+        return `- ${p.name_ar} (${p.size_ml}ml) × ${c.qty} = ${p.price * c.qty} ج.م`;
+      });
+      const total = cart.reduce((s, c) => {
+        const p = products.find((x) => x.id === c.id);
+        return s + p.price * c.qty;
+      }, 0);
+      const msg = [
+        "طلب جديد من Velvet Perfume",
+        "----------------------",
+        ...lines,
+        "----------------------",
+        `الإجمالي: ${total} ج.م`
+      ].join("
+");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    };
+
+    el("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); };
+    el("themeBtn").onclick = () => {
+      document.body.classList.toggle("dark");
+      el("themeBtn").textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    };
+    el("favFilterBtn").onclick = () => { onlyFavs = !onlyFavs; render(); };
+    el("openCartBtn").onclick = () => { renderCart(); el("cartBackdrop").classList.add("open"); };
+    el("closeCartBtn").onclick = () => el("cartBackdrop").classList.remove("open");
+    el("cartBackdrop").onclick = (e) => { if (e.target === el("cartBackdrop")) el("cartBackdrop").classList.remove("open"); };
+    el("detailsBackdrop").onclick = (e) => { if (e.target === el("detailsBackdrop")) el("detailsBackdrop").classList.remove("open"); };
+    el("searchInput").oninput = render;
+    el("categorySelect").onchange = render;
+
+    (async function init() {
+      try {
+        const res = await fetch("products.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("fetch failed");
+        products = await res.json();
+      } catch {
+        products = FALLBACK_PRODUCTS;
+        el("notice").style.display = "block";
+        el("notice").textContent = "تم تشغيل القائمة الاحتياطية مؤقتًا؛ تأكد من رفع products.json بجوار index.html.";
+      }
+      applyLang();
+    })();
+  </script>
+</body>
+</html>

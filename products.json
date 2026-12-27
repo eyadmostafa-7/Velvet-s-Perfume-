@@ -1,0 +1,38 @@
+[
+  {
+    "id": "imperial-valley",
+    "name_ar": "إمبيريال فالي",
+    "name_en": "Imperial Valley",
+    "category": "woody",
+    "price": 0,
+    "size_ml": 50,
+    "inStock": true,
+    "image": "images/imperial-valley.jpg",
+    "top_notes_ar": "برغموت، فلفل وردي، دافانا",
+    "top_notes_en": "Bergamot, Pink Pepper, Davana",
+    "heart_notes_ar": "عود، عنبر أبيض، إكليل الجبل",
+    "heart_notes_en": "Oud, White Amber, Rosemary",
+    "base_notes_ar": "جلد، مسك، فيتيفر هايتي",
+    "base_notes_en": "Leather, Musk, Haitian Vetiver",
+    "description_ar": "عطر يترك أثرًا واضحًا بحضور متوازن بين الانتعاش والعمق.",
+    "description_en": "A fragrance that leaves an impression."
+  },
+  {
+    "id": "oajan",
+    "name_ar": "أوجان",
+    "name_en": "Oajan",
+    "category": "winter",
+    "price": 0,
+    "size_ml": 50,
+    "inStock": true,
+    "image": "images/oajan.jpg",
+    "top_notes_ar": "قرفة، عسل، أوسمانثوس",
+    "top_notes_en": "Cinnamon, Honey, Osmanthus",
+    "heart_notes_ar": "عنبر، لابدانوم، بنزوين",
+    "heart_notes_en": "Amber, Labdanum, Benzoin",
+    "base_notes_ar": "فانيليا، حبوب التونكا، باتشولي، دافانا",
+    "base_notes_en": "Vanilla, Tonka Bean, Patchouli, Davana",
+    "description_ar": "دفء يُحسّ وفخامة لا تُنسى بلمسة شتوية غنية.",
+    "description_en": "An oriental winter signature."
+  }
+]
