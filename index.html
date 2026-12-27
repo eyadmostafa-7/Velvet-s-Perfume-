@@ -51,24 +51,11 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px 20px;
-    }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 20px; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; flex-direction: column; }
     .brand strong { font-size: 1.25rem; letter-spacing: 0.4px; }
     .brand span { font-size: 0.85rem; color: var(--muted); }
-
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     button, input, select { font: inherit; color: inherit; }
 
@@ -99,12 +86,7 @@
       min-width: 210px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -262,78 +244,78 @@
 
     const FALLBACK_PRODUCTS = [
       {
-            "id": "imperial-valley",
-            "name_ar": "إمبيريال فالي",
-            "name_en": "Imperial Valley",
-            "category": "woody",
-            "price": 0,
-            "size_ml": 50,
-            "inStock": true,
-            "image": "imperial-valley.jpg",
-            "top_notes_ar": "برغموت، فلفل وردي، دافانا",
-            "top_notes_en": "Bergamot, Pink Pepper, Davana",
-            "heart_notes_ar": "عود، عنبر أبيض، إكليل الجبل",
-            "heart_notes_en": "Oud, White Amber, Rosemary",
-            "base_notes_ar": "جلد، مسك، فيتيفر هايتي",
-            "base_notes_en": "Leather, Musk, Haitian Vetiver",
-            "description_ar": "عطر يترك أثرًا واضحًا بحضور متوازن بين الانتعاش والعمق.",
-            "description_en": "A fragrance that leaves an impression."
+        id: "imperial-valley",
+        name_ar: "إمبيريال فالي",
+        name_en: "Imperial Valley",
+        category: "woody",
+        price: 0,
+        size_ml: 50,
+        inStock: true,
+        image: "imperial-valley.jpg",
+        top_notes_ar: "برغموت، فلفل وردي، دافانا",
+        top_notes_en: "Bergamot, Pink Pepper, Davana",
+        heart_notes_ar: "عود، عنبر أبيض، إكليل الجبل",
+        heart_notes_en: "Oud, White Amber, Rosemary",
+        base_notes_ar: "جلد، مسك، فيتيفر هايتي",
+        base_notes_en: "Leather, Musk, Haitian Vetiver",
+        description_ar: "عطر يترك أثرًا واضحًا بحضور متوازن بين الانتعاش والعمق.",
+        description_en: "A fragrance that leaves an impression."
       },
       {
-            "id": "oajan",
-            "name_ar": "أوجان",
-            "name_en": "Oajan",
-            "category": "winter",
-            "price": 0,
-            "size_ml": 50,
-            "inStock": true,
-            "image": "oajan.jpg",
-            "top_notes_ar": "قرفة، عسل، أوسمانثوس",
-            "top_notes_en": "Cinnamon, Honey, Osmanthus",
-            "heart_notes_ar": "عنبر، لابدانوم، بنزوين",
-            "heart_notes_en": "Amber, Labdanum, Benzoin",
-            "base_notes_ar": "فانيليا، حبوب التونكا، باتشولي، دافانا",
-            "base_notes_en": "Vanilla, Tonka Bean, Patchouli, Davana",
-            "description_ar": "دفء يُحسّ وفخامة لا تُنسى بلمسة شتوية غنية.",
-            "description_en": "An oriental winter signature."
+        id: "oajan",
+        name_ar: "أوجان",
+        name_en: "Oajan",
+        category: "winter",
+        price: 0,
+        size_ml: 50,
+        inStock: true,
+        image: "oajan.jpg",
+        top_notes_ar: "قرفة، عسل، أوسمانثوس",
+        top_notes_en: "Cinnamon, Honey, Osmanthus",
+        heart_notes_ar: "عنبر، لابدانوم، بنزوين",
+        heart_notes_en: "Amber, Labdanum, Benzoin",
+        base_notes_ar: "فانيليا، حبوب التونكا، باتشولي، دافانا",
+        base_notes_en: "Vanilla, Tonka Bean, Patchouli, Davana",
+        description_ar: "دفء يُحسّ وفخامة لا تُنسى بلمسة شتوية غنية.",
+        description_en: "An oriental winter signature."
       },
       {
-            "id": "rouge-trafalgar-esprit",
-            "name_ar": "روج ترافلجار إسبريت دي بارفان",
-            "name_en": "Rouge Trafalgar Esprit de Parfum",
-            "category": "floral",
-            "price": 0,
-            "size_ml": 50,
-            "inStock": true,
-            "image": "rouge-trafalgar.jpg",
-            "top_notes_ar": "الكرز الناضج، الفلفل الوردي",
-            "top_notes_en": "Ripe Cherry, Pink Pepper",
-            "heart_notes_ar": "الورد البلغاري، الورد التركي",
-            "heart_notes_en": "Bulgarian Rose, Turkish Rose",
-            "base_notes_ar": "الفواكه الحمراء المغربية",
-            "base_notes_en": "Moroccan Red Fruits",
-            "description_ar": "عمق زهري فاخر ومخملي بلمسة فاكهية قوية للجنسين.",
-            "description_en": "A rich floral unisex esprit de parfum."
+        id: "rouge-trafalgar-esprit",
+        name_ar: "روج ترافلجار إسبريت دي بارفان",
+        name_en: "Rouge Trafalgar Esprit de Parfum",
+        category: "floral",
+        price: 0,
+        size_ml: 50,
+        inStock: true,
+        image: "rouge-trafalgar.jpg",
+        top_notes_ar: "الكرز الناضج، الفلفل الوردي",
+        top_notes_en: "Ripe Cherry, Pink Pepper",
+        heart_notes_ar: "الورد البلغاري، الورد التركي",
+        heart_notes_en: "Bulgarian Rose, Turkish Rose",
+        base_notes_ar: "الفواكه الحمراء المغربية",
+        base_notes_en: "Moroccan Red Fruits",
+        description_ar: "عمق زهري فاخر ومخملي بلمسة فاكهية قوية للجنسين.",
+        description_en: "A rich floral unisex esprit de parfum."
       },
       {
-            "id": "bianco-latte",
-            "name_ar": "بيانكو لاتيه",
-            "name_en": "Bianco Latte Giardini Di Toscana",
-            "category": "winter",
-            "price": 0,
-            "size_ml": 50,
-            "inStock": true,
-            "image": "bianco-latte.jpg",
-            "top_notes_ar": "فانيليا، كراميل",
-            "top_notes_en": "Vanilla, Caramel",
-            "heart_notes_ar": "كومارين، عسل",
-            "heart_notes_en": "Coumarin, Honey",
-            "base_notes_ar": "فانيليا، مسك أبيض",
-            "base_notes_en": "Vanilla, White Musk",
-            "description_ar": "عطر شرقي دافئ للجنسين بتوقيع سيلفيا مارتينيلي.",
-            "description_en": "An oriental unisex signature by Silvia Martinelli."
+        id: "bianco-latte",
+        name_ar: "بيانكو لاتيه",
+        name_en: "Bianco Latte Giardini Di Toscana",
+        category: "winter",
+        price: 0,
+        size_ml: 50,
+        inStock: true,
+        image: "bianco-latte.jpg",
+        top_notes_ar: "فانيليا، كراميل",
+        top_notes_en: "Vanilla, Caramel",
+        heart_notes_ar: "كومارين، عسل",
+        heart_notes_en: "Coumarin, Honey",
+        base_notes_ar: "فانيليا، مسك أبيض",
+        base_notes_en: "Vanilla, White Musk",
+        description_ar: "عطر شرقي دافئ للجنسين بتوقيع سيلفيا مارتينيلي.",
+        description_en: "An oriental unisex signature by Silvia Martinelli."
       }
-];
+    ];
 
     let lang = "ar";
     let onlyFavs = false;
@@ -526,8 +508,7 @@
         ...lines,
         "----------------------",
         `الإجمالي: ${total} ج.م`
-      ].join("
-");
+      ].join("\n");
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     };
 
@@ -548,11 +529,12 @@
       try {
         const res = await fetch("products.json", { cache: "no-store" });
         if (!res.ok) throw new Error("fetch failed");
-        products = await res.json();
+        const data = await res.json();
+        products = Array.isArray(data) && data.length ? data : FALLBACK_PRODUCTS;
       } catch {
         products = FALLBACK_PRODUCTS;
         el("notice").style.display = "block";
-        el("notice").textContent = "تم تشغيل القائمة الاحتياطية مؤقتًا؛ تأكد من رفع products.json بجوار index.html.";
+        el("notice").textContent = "تم تشغيل القائمة الاحتياطية مؤقتًا؛ تأكد من سلامة products.json.";
       }
       applyLang();
     })();
