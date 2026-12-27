@@ -4,107 +4,200 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Velvet Perfume | فيلفيت بيرفيوم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f4ee;
+      --bg: #f6f1ea;
       --surface: #ffffff;
-      --surface-2: #efeae0;
-      --text: #181613;
-      --muted: #665f55;
-      --accent: #a67c37;
-      --accent-strong: #876022;
-      --border: rgba(24, 22, 19, 0.12);
-      --danger: #b42318;
-      --ok: #157347;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --surface-2: #ede5da;
+      --text: #1c1617;
+      --muted: #6b5f61;
+      --accent: #5c1622;
+      --accent-strong: #420f18;
+      --gold: #b8925a;
+      --border: rgba(28, 22, 23, 0.11);
+      --danger: #a61b29;
+      --ok: #1f6f4a;
+      --shadow: 0 14px 36px rgba(28, 22, 23, 0.06);
     }
 
     body.dark {
-      --bg: #0f0d0b;
-      --surface: #181512;
-      --surface-2: #221d18;
-      --text: #f5efe6;
-      --muted: #b8ad9e;
-      --accent: #d4a857;
-      --accent-strong: #e3bc6e;
-      --border: rgba(245, 239, 230, 0.14);
-      --danger: #f97066;
-      --ok: #47cd89;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      --bg: #120d0e;
+      --surface: #1b1416;
+      --surface-2: #261c1f;
+      --text: #f5efe9;
+      --muted: #b9aba9;
+      --accent: #8f2436;
+      --accent-strong: #a92d42;
+      --gold: #d5b27a;
+      --border: rgba(245, 239, 233, 0.13);
+      --danger: #f27482;
+      --ok: #57c492;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .promo-bar {
       background: var(--accent);
-      color: #120f0a;
+      color: #fff8f5;
       text-align: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 8px 12px;
+      font-size: 0.85rem;
+      letter-spacing: 0.2px;
+      padding: 8px 14px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       background: color-mix(in srgb, var(--bg) 88%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 20px; }
-    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 16px 20px; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
     .brand { display: flex; flex-direction: column; }
-    .brand strong { font-size: 1.25rem; letter-spacing: 0.4px; }
-    .brand span { font-size: 0.85rem; color: var(--muted); }
+    .brand strong {
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: 1.4rem;
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+    .brand span { font-size: 0.82rem; color: var(--muted); }
+
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     button, input, select, textarea { font: inherit; color: inherit; }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
       cursor: pointer;
       transition: 0.18s ease;
+      font-size: 0.9rem;
     }
     .btn:hover { border-color: var(--accent); }
     .btn.primary {
       background: var(--accent);
-      color: #120f0a;
+      color: #fff8f5;
       border-color: transparent;
-      font-weight: 700;
+      font-weight: 600;
     }
     .btn.primary:hover { background: var(--accent-strong); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
-    .toolbar input, .toolbar select {
-      background: var(--surface);
+    .hero {
+      margin: 22px 0 10px;
+      padding: 32px 26px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(143, 36, 54, 0.14), transparent 55%),
+        var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 13px;
-      min-width: 210px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero-copy { max-width: 620px; }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      line-height: 1.15;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+    .chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 18px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s ease;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff8f5;
+      border-color: transparent;
+      font-weight: 600;
     }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 18px; }
+    .filters-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filters-right input, .filters-right select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 22px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 
     .thumb-wrap {
       position: relative;
@@ -117,44 +210,44 @@
 
     .fav-btn {
       position: absolute;
-      top: 10px;
-      inset-inline-end: 10px;
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
+      top: 12px;
+      inset-inline-end: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1rem;
     }
 
-    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .title { margin: 0; font-size: 1.08rem; }
-    .muted { color: var(--muted); font-size: 0.88rem; margin: 0; }
-    .price { font-weight: 700; color: var(--accent); font-size: 1.05rem; white-space: nowrap; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .row-between { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .title { margin: 0; font-size: 1.06rem; font-weight: 700; }
+    .price { font-weight: 700; color: var(--gold); font-size: 1.02rem; white-space: nowrap; }
+    .muted { color: var(--muted); font-size: 0.86rem; margin: 0; }
 
-    .sizes-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .sizes-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .size-pill {
       border: 1px solid var(--border);
       background: var(--surface-2);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.8rem;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
       cursor: pointer;
       transition: 0.15s ease;
     }
     .size-pill.active {
       background: var(--accent);
-      color: #120f0a;
+      color: #fff8f5;
       border-color: transparent;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.78rem;
-      padding: 3px 9px;
+      font-size: 0.76rem;
+      padding: 2px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       width: fit-content;
@@ -171,37 +264,42 @@
     }
 
     .info-section {
-      margin-top: 44px;
+      margin-top: 52px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
     }
     .info-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
-    .info-card h3 { margin: 0 0 10px; color: var(--accent); }
-    .info-card details { border-bottom: 1px solid var(--border); padding: 9px 0; }
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-family: "Cormorant Garamond", "Cairo", serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+    .info-card details { border-bottom: 1px solid var(--border); padding: 10px 0; }
     .info-card details:last-child { border-bottom: none; }
     .info-card summary { cursor: pointer; font-weight: 600; }
-    .info-card p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .info-card p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
 
     footer {
-      margin-top: 36px;
+      margin-top: 44px;
       border-top: 1px solid var(--border);
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
-      padding: 18px 20px 28px;
+      padding: 20px 20px 32px;
     }
 
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(14, 10, 11, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
@@ -216,8 +314,8 @@
       overflow: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 22px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
 
@@ -242,52 +340,82 @@
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 9px 12px;
     }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
     .fallback-note {
       margin-bottom: 14px;
       padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
-<body class="dark">
+<body>
   <div class="promo-bar" id="promoBar">
     شحن سريع خلال 2–5 أيام عمل لجميع المحافظات • متاح أحجام التستر 5ml للتجربة قبل الشراء
   </div>
 
   <header>
     <div class="wrap nav">
-      <div class="brand">
-        <strong id="brandTitle">Velvet Perfume</strong>
-        <span id="brandSub">فيلفيت بيرفيوم • عطور مختارة</span>
+      <div class="brand-row">
+        <img
+          src="logo.jpg"
+          alt="Velvet Perfume Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div class="brand">
+          <strong id="brandTitle">Velvet Perfume</strong>
+          <span id="brandSub">فيلفيت بيرفيوم • عطور مختارة</span>
+        </div>
       </div>
       <div class="actions">
         <button class="btn" id="langBtn" type="button">EN</button>
-        <button class="btn" id="themeBtn" type="button">☀️</button>
-        <button class="btn" id="favFilterBtn" type="button">❤️ (0)</button>
+        <button class="btn" id="themeBtn" type="button">🌙</button>
+        <button class="btn" id="favFilterBtn" type="button">🤍 (0)</button>
         <button class="btn primary" id="openCartBtn" type="button">🛒 (0)</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-kicker" id="heroKicker">SIGNATURE FRAGRANCES</span>
+        <h1 id="heroTitle">حضور هادئ، أثر لا يُنسى</h1>
+        <p id="heroSub">تركيبات مختارة بعناية من الأخشاب والتوابل والفانيليا، متوفرة بأحجام التستر والزجاجات الكاملة مع طلب مباشر عبر واتساب.</p>
+      </div>
+      <a href="#catalog" class="btn primary" style="text-decoration:none; padding:11px 22px;" id="heroCta">تصفح المجموعة</a>
+    </section>
+
     <div id="notice" class="fallback-note" style="display:none;"></div>
 
-    <section class="toolbar">
-      <input id="searchInput" type="search" placeholder="ابحث عن عطر أو نوتة..." />
-      <select id="categorySelect">
-        <option value="all">كل العطور</option>
-        <option value="woody">خشبي / شرقي</option>
-        <option value="winter">شتوي دافئ</option>
-        <option value="floral">زهري / فاكهي</option>
-      </select>
+    <section class="chips-bar" id="catalog">
+      <div class="chips" id="categoryChips">
+        <button type="button" class="chip active" data-cat="all">الكل</button>
+        <button type="button" class="chip" data-cat="woody">خشبي / شرقي</button>
+        <button type="button" class="chip" data-cat="winter">شتوي دافئ</button>
+        <button type="button" class="chip" data-cat="floral">زهري / فاكهي</button>
+      </div>
+
+      <div class="filters-right">
+        <input id="searchInput" type="search" placeholder="ابحث عن عطر أو نوتة..." />
+        <select id="sortSelect">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="price-asc">السعر: الأقل للأعلى</option>
+          <option value="price-desc">السعر: الأعلى للأقل</option>
+        </select>
+        <label class="check-pill">
+          <input id="inStockOnly" type="checkbox" />
+          <span id="inStockLabel">المتوفر فقط</span>
+        </label>
+      </div>
     </section>
 
     <section class="grid" id="grid"></section>
@@ -383,8 +511,8 @@
         ],
         top_notes_ar: "برغموت، فلفل وردي، دافانا",
         top_notes_en: "Bergamot, Pink Pepper, Davana",
-        heart_notes_ar: "عود، عنبر أبيض، إكليل الجبل",
-        heart_notes_en: "Oud, White Amber, Rosemary",
+        heart_notes_ar": "عود، عنبر أبيض، إكليل الجبل",
+        heart_notes_en": "Oud, White Amber, Rosemary",
         base_notes_ar: "جلد، مسك، فيتيفر هايتي",
         base_notes_en: "Leather, Musk, Haitian Vetiver",
         description_ar: "عطر يترك أثرًا واضحًا بحضور متوازن بين الانتعاش والعمق.",
@@ -459,6 +587,7 @@
     ];
 
     let lang = "ar";
+    let activeCat = "all";
     let onlyFavs = false;
     let products = FALLBACK_PRODUCTS.slice();
     let selectedSizes = {};
@@ -504,11 +633,31 @@
         "Fast shipping in 2–5 business days • 5ml Tester available to try before buying"
       );
       el("brandSub").textContent = t("فيلفيت بيرفيوم • عطور مختارة", "Velvet Perfume • Signature Scents");
+      el("heroTitle").textContent = t("حضور هادئ، أثر لا يُنسى", "Quiet Presence, Lasting Trail");
+      el("heroSub").textContent = t(
+        "تركيبات مختارة بعناية من الأخشاب والتوابل والفانيليا، متوفرة بأحجام التستر والزجاجات الكاملة مع طلب مباشر عبر واتساب.",
+        "Curated woody, spiced, and gourmand compositions in tester and full-bottle sizes with direct WhatsApp ordering."
+      );
+      el("heroCta").textContent = t("تصفح المجموعة", "Explore Collection");
+
+      const chipLabels = [
+        ["all", "الكل", "All"],
+        ["woody", "خشبي / شرقي", "Woody / Oriental"],
+        ["winter", "شتوي دافئ", "Winter Warm"],
+        ["floral", "زهري / فاكهي", "Floral / Fruity"]
+      ];
+      el("categoryChips").innerHTML = chipLabels.map(([cat, ar, en]) => `
+        <button type="button" class="chip ${activeCat === cat ? "active" : ""}" data-cat="${cat}">${t(ar, en)}</button>
+      `).join("");
+      document.querySelectorAll("#categoryChips .chip").forEach((btn) => {
+        btn.onclick = () => { activeCat = btn.dataset.cat; applyLang(); };
+      });
+
       el("searchInput").placeholder = t("ابحث عن عطر أو نوتة...", "Search perfume or note...");
-      el("categorySelect").options[0].textContent = t("كل العطور", "All Perfumes");
-      el("categorySelect").options[1].textContent = t("خشبي / شرقي", "Woody / Oriental");
-      el("categorySelect").options[2].textContent = t("شتوي دافئ", "Winter Warm");
-      el("categorySelect").options[3].textContent = t("زهري / فاكهي", "Floral / Fruity");
+      el("sortSelect").options[0].textContent = t("الترتيب الافتراضي", "Default Sort");
+      el("sortSelect").options[1].textContent = t("السعر: الأقل للأعلى", "Price: Low to High");
+      el("sortSelect").options[2].textContent = t("السعر: الأعلى للأقل", "Price: High to Low");
+      el("inStockLabel").textContent = t("المتوفر فقط", "In stock only");
       el("cartTitle").textContent = t("سلة الطلبات", "Order Cart");
       el("totalLabel").textContent = t("الإجمالي", "Total");
       el("shippingTitle").textContent = t("بيانات التوصيل والعنوان", "Shipping & Address");
@@ -517,10 +666,7 @@
       el("custCity").placeholder = t("المحافظة / المدينة *", "City / Governorate *");
       el("custAddress").placeholder = t("العنوان بالتفصيل (الشارع، رقم العمارة، الشقة) *", "Detailed Address *");
       el("custNotes").placeholder = t("ملاحظات إضافية (اختياري)", "Extra notes (optional)");
-      el("whatsappBtn").textContent = t(
-        "إتمام الطلب عبر واتساب (01070816474)",
-        "Order via WhatsApp (01070816474)"
-      );
+      el("whatsappBtn").textContent = t("إتمام الطلب عبر واتساب (01070816474)", "Order via WhatsApp (01070816474)");
       el("faqHeading").textContent = t("الأسئلة الشائعة", "FAQ");
       el("policyHeading").textContent = t("سياسة الاستبدال والشحن", "Shipping & Return Policy");
       render();
@@ -557,7 +703,7 @@
     function updateHeaderCounts() {
       const qtySum = cart.reduce((s, c) => s + c.qty, 0);
       el("openCartBtn").textContent = `🛒 (${qtySum})`;
-      el("favFilterBtn").textContent = `${onlyFavs ? "💛" : "❤️"} (${favs.length})`;
+      el("favFilterBtn").textContent = `${onlyFavs ? "♥" : "♡"} (${favs.length})`;
     }
 
     function openDetails(id) {
@@ -636,14 +782,24 @@
     function render() {
       updateHeaderCounts();
       const q = el("searchInput").value.trim().toLowerCase();
-      const cat = el("categorySelect").value;
+      const stockOnly = el("inStockOnly").checked;
+      const sort = el("sortSelect").value;
 
-      const list = products.filter((p) => {
+      let list = products.filter((p) => {
         if (onlyFavs && !favs.includes(p.id)) return false;
-        if (cat !== "all" && p.category !== cat) return false;
+        if (activeCat !== "all" && p.category !== activeCat) return false;
+        if (stockOnly && !p.inStock) return false;
         const hay = `${p.name_ar || ""} ${p.name_en || ""} ${p.top_notes_ar || ""} ${p.heart_notes_ar || ""} ${p.base_notes_ar || ""}`.toLowerCase();
         return !q || hay.includes(q);
       });
+
+      if (sort === "price-asc" || sort === "price-desc") {
+        list = list.slice().sort((a, b) => {
+          const pa = getSizes(a)[getActiveSizeIndex(a)].price;
+          const pb = getSizes(b)[getActiveSizeIndex(b)].price;
+          return sort === "price-asc" ? pa - pb : pb - pa;
+        });
+      }
 
       el("grid").innerHTML = list
         .map((p) => {
@@ -656,7 +812,7 @@
               <div class="thumb-wrap" onclick="openDetails('${p.id}')">
                 <img src="${p.image}" alt="${p.name_en}" onerror="this.style.opacity='0.25'" />
                 <button class="fav-btn" type="button" onclick="event.stopPropagation(); toggleFav('${p.id}')">
-                  ${isFav ? "❤️" : "🤍"}
+                  ${isFav ? "♥" : "♡"}
                 </button>
               </div>
               <div class="card-body">
@@ -673,7 +829,7 @@
                   `).join("")}
                 </div>
                 <span class="badge ${p.inStock ? "ok" : "out"}">
-                  ${p.inStock ? t("متوفر", "In Stock") : t("غير متوفر", "Out of Stock")}
+                  ${p.inStock ? t("متوفر", "In Stock") : t("نفد", "Sold Out")}
                 </span>
                 <div class="card-actions">
                   <button class="btn primary" type="button" ${!p.inStock ? "disabled" : ""} onclick="addToCart('${p.id}', ${activeIdx})">
@@ -738,7 +894,8 @@
     el("cartBackdrop").onclick = (e) => { if (e.target === el("cartBackdrop")) el("cartBackdrop").classList.remove("open"); };
     el("detailsBackdrop").onclick = (e) => { if (e.target === el("detailsBackdrop")) el("detailsBackdrop").classList.remove("open"); };
     el("searchInput").oninput = render;
-    el("categorySelect").onchange = render;
+    el("sortSelect").onchange = render;
+    el("inStockOnly").onchange = render;
 
     applyLang();
 

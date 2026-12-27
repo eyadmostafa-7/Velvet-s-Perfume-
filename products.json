@@ -7,10 +7,22 @@
     "inStock": true,
     "image": "imperial-valley.jpg",
     "sizes": [
-      { "label": "Tester 5ml", "price": 90 },
-      { "label": "30ml", "price": 320 },
-      { "label": "50ml", "price": 450 },
-      { "label": "100ml", "price": 780 }
+      {
+        "label": "Tester 5ml",
+        "price": 90
+      },
+      {
+        "label": "30ml",
+        "price": 320
+      },
+      {
+        "label": "50ml",
+        "price": 450
+      },
+      {
+        "label": "100ml",
+        "price": 780
+      }
     ],
     "top_notes_ar": "برغموت، فلفل وردي، دافانا",
     "top_notes_en": "Bergamot, Pink Pepper, Davana",
@@ -29,10 +41,22 @@
     "inStock": true,
     "image": "oajan.jpg",
     "sizes": [
-      { "label": "Tester 5ml", "price": 90 },
-      { "label": "30ml", "price": 320 },
-      { "label": "50ml", "price": 450 },
-      { "label": "100ml", "price": 780 }
+      {
+        "label": "Tester 5ml",
+        "price": 90
+      },
+      {
+        "label": "30ml",
+        "price": 320
+      },
+      {
+        "label": "50ml",
+        "price": 450
+      },
+      {
+        "label": "100ml",
+        "price": 780
+      }
     ],
     "top_notes_ar": "قرفة، عسل، أوسمانثوس",
     "top_notes_en": "Cinnamon, Honey, Osmanthus",
@@ -51,10 +75,22 @@
     "inStock": true,
     "image": "rouge-trafalgar.jpg",
     "sizes": [
-      { "label": "Tester 5ml", "price": 95 },
-      { "label": "30ml", "price": 350 },
-      { "label": "50ml", "price": 490 },
-      { "label": "100ml", "price": 840 }
+      {
+        "label": "Tester 5ml",
+        "price": 95
+      },
+      {
+        "label": "30ml",
+        "price": 350
+      },
+      {
+        "label": "50ml",
+        "price": 490
+      },
+      {
+        "label": "100ml",
+        "price": 840
+      }
     ],
     "top_notes_ar": "الكرز الناضج، الفلفل الوردي",
     "top_notes_en": "Ripe Cherry, Pink Pepper",
@@ -73,10 +109,22 @@
     "inStock": true,
     "image": "bianco-latte.jpg",
     "sizes": [
-      { "label": "Tester 5ml", "price": 90 },
-      { "label": "30ml", "price": 320 },
-      { "label": "50ml", "price": 450 },
-      { "label": "100ml", "price": 780 }
+      {
+        "label": "Tester 5ml",
+        "price": 90
+      },
+      {
+        "label": "30ml",
+        "price": 320
+      },
+      {
+        "label": "50ml",
+        "price": 450
+      },
+      {
+        "label": "100ml",
+        "price": 780
+      }
     ],
     "top_notes_ar": "فانيليا، كراميل",
     "top_notes_en": "Vanilla, Caramel",
