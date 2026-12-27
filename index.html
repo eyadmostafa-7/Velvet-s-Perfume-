@@ -134,12 +134,7 @@
     .muted { color: var(--muted); font-size: 0.88rem; margin: 0; }
     .price { font-weight: 700; color: var(--accent); font-size: 1.05rem; white-space: nowrap; }
 
-    .sizes-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
+    .sizes-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
     .size-pill {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -175,7 +170,6 @@
       padding-top: 6px;
     }
 
-    /* FAQ & Policy Section */
     .info-section {
       margin-top: 44px;
       display: grid;
@@ -190,10 +184,7 @@
       box-shadow: var(--shadow);
     }
     .info-card h3 { margin: 0 0 10px; color: var(--accent); }
-    .info-card details {
-      border-bottom: 1px solid var(--border);
-      padding: 9px 0;
-    }
+    .info-card details { border-bottom: 1px solid var(--border); padding: 9px 0; }
     .info-card details:last-child { border-bottom: none; }
     .info-card summary { cursor: pointer; font-weight: 600; }
     .info-card p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
@@ -207,7 +198,6 @@
       padding: 18px 20px 28px;
     }
 
-    /* Modals */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -255,14 +245,8 @@
       border-radius: 10px;
       padding: 9px 12px;
     }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    @media (max-width: 480px) {
-      .form-row { grid-template-columns: 1fr; }
-    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
     .fallback-note {
       margin-bottom: 14px;
       padding: 10px 14px;
@@ -308,37 +292,36 @@
 
     <section class="grid" id="grid"></section>
 
-    <!-- FAQ & Policy Section -->
     <section class="info-section">
       <div class="info-card">
         <h3 id="faqHeading">الأسئلة الشائعة</h3>
         <details open>
-          <summary id="q1">نوع الكحول المستخدم في تحضير العطور؟</summary>
-          <p id="a1">نستخدم كحول طبي نقي (إيثانول) بتركيز 96% للحفاظ على نقاء النوتات وثبات العطر وسلامة البشرة.</p>
+          <summary>نوع الكحول المستخدم في تحضير العطور؟</summary>
+          <p>نستخدم كحول طبي نقي (إيثانول) بتركيز 96% للحفاظ على نقاء النوتات وثبات العطر وسلامة البشرة.</p>
         </details>
         <details>
-          <summary id="q2">هل تعتيق العطور ضروري؟</summary>
-          <p id="a2">العطر يعطي أداء ممتاز من أول استخدام، ومع التعتيق بيتحسن تدرج النوتات والثبات بشكل أوضح.</p>
+          <summary>هل تعتيق العطور ضروري؟</summary>
+          <p>العطر يعطي أداء ممتاز من أول استخدام، ومع التعتيق بيتحسن تدرج النوتات والثبات بشكل أوضح.</p>
         </details>
         <details>
-          <summary id="q3">مدة الشحن والتوصيل؟</summary>
-          <p id="a3">التوصيل متاح خلال 2 إلى 5 أيام عمل حسب المحافظة.</p>
+          <summary>مدة الشحن والتوصيل؟</summary>
+          <p>التوصيل متاح خلال 2 إلى 5 أيام عمل حسب المحافظة.</p>
         </details>
       </div>
 
       <div class="info-card">
         <h3 id="policyHeading">سياسة الاستبدال والشحن</h3>
         <details open>
-          <summary id="p1Title">متى يمكن الاستبدال؟</summary>
-          <p id="p1Body">متاح طلب الاستبدال خلال 3 أيام من استلام الأوردر بشرط أن يكون الاستخدام للتجربة فقط (من 2 إلى 5 رشات).</p>
+          <summary>متى يمكن الاستبدال؟</summary>
+          <p>متاح طلب الاستبدال خلال 3 أيام من استلام الأوردر بشرط أن يكون الاستخدام للتجربة فقط (من 2 إلى 5 رشات).</p>
         </details>
         <details>
-          <summary id="p2Title">في حالة وجود تلف أو خطأ في الطلب</summary>
-          <p id="p2Body">نتحمل بالكامل تكاليف الشحن والاستبدال دون أي رسوم إضافية على العميل.</p>
+          <summary>في حالة وجود تلف أو خطأ في الطلب</summary>
+          <p>نتحمل بالكامل تكاليف الشحن والاستبدال دون أي رسوم إضافية على العميل.</p>
         </details>
         <details>
-          <summary id="p3Title">التواصل والطلبات</summary>
-          <p id="p3Body">جميع الطلبات والاستفسارات تتم مباشرة عبر واتساب: 01070816474.</p>
+          <summary>التواصل والطلبات</summary>
+          <p>جميع الطلبات والاستفسارات تتم مباشرة عبر واتساب: 01070816474.</p>
         </details>
       </div>
     </section>
@@ -348,7 +331,6 @@
     Velvet Perfume • جميع الحقوق محفوظة • واتساب الطلبات: 01070816474
   </footer>
 
-  <!-- Cart Modal -->
   <div class="backdrop" id="cartBackdrop" aria-hidden="true">
     <div class="panel">
       <div class="row-between" style="margin-bottom:10px;">
@@ -361,7 +343,6 @@
         <strong id="totalValue">0 ج.م</strong>
       </div>
 
-      <!-- Shipping & Address Form -->
       <div class="form-box">
         <strong id="shippingTitle" style="font-size:0.95rem;">بيانات التوصيل والعنوان</strong>
         <div class="form-row">
@@ -379,7 +360,6 @@
     </div>
   </div>
 
-  <!-- Details Modal -->
   <div class="backdrop" id="detailsBackdrop" aria-hidden="true">
     <div class="panel" id="detailsPanel"></div>
   </div>
@@ -456,7 +436,7 @@
       },
       {
         id: "bianco-latte",
-        name_ar": "بيانكو لاتيه",
+        name_ar: "بيانكو لاتيه",
         name_en: "Bianco Latte Giardini Di Toscana",
         category: "winter",
         inStock: true,
@@ -480,10 +460,13 @@
 
     let lang = "ar";
     let onlyFavs = false;
-    let products = [];
+    let products = FALLBACK_PRODUCTS.slice();
     let selectedSizes = {};
-    let cart = JSON.parse(localStorage.getItem("velvet_cart_v2") || "[]");
-    let favs = JSON.parse(localStorage.getItem("velvet_favs") || "[]");
+    let cart = [];
+    let favs = [];
+
+    try { cart = JSON.parse(localStorage.getItem("velvet_cart_v2") || "[]"); } catch {}
+    try { favs = JSON.parse(localStorage.getItem("velvet_favs") || "[]"); } catch {}
 
     const el = (id) => document.getElementById(id);
 
@@ -504,8 +487,10 @@
     }
 
     function saveState() {
-      localStorage.setItem("velvet_cart_v2", JSON.stringify(cart));
-      localStorage.setItem("velvet_favs", JSON.stringify(favs));
+      try {
+        localStorage.setItem("velvet_cart_v2", JSON.stringify(cart));
+        localStorage.setItem("velvet_favs", JSON.stringify(favs));
+      } catch {}
     }
 
     function t(ar, en) { return lang === "ar" ? ar : en; }
@@ -656,7 +641,7 @@
       const list = products.filter((p) => {
         if (onlyFavs && !favs.includes(p.id)) return false;
         if (cat !== "all" && p.category !== cat) return false;
-        const hay = `${p.name_ar} ${p.name_en} ${p.top_notes_ar} ${p.heart_notes_ar} ${p.base_notes_ar}`.toLowerCase();
+        const hay = `${p.name_ar || ""} ${p.name_en || ""} ${p.top_notes_ar || ""} ${p.heart_notes_ar || ""} ${p.base_notes_ar || ""}`.toLowerCase();
         return !q || hay.includes(q);
       });
 
@@ -755,18 +740,21 @@
     el("searchInput").oninput = render;
     el("categorySelect").onchange = render;
 
+    applyLang();
+
     (async function init() {
       try {
         const res = await fetch("products.json", { cache: "no-store" });
         if (!res.ok) throw new Error("fetch failed");
         const data = await res.json();
-        products = Array.isArray(data) && data.length ? data : FALLBACK_PRODUCTS;
+        if (Array.isArray(data) && data.length) {
+          products = data;
+          render();
+        }
       } catch {
-        products = FALLBACK_PRODUCTS;
         el("notice").style.display = "block";
-        el("notice").textContent = "تم تشغيل القائمة الاحتياطية مؤقتًا؛ تأكد من سلامة products.json.";
+        el("notice").textContent = "تم عرض القائمة الافتراضية؛ تأكد من رفع products.json بصيغة صحيحة.";
       }
-      applyLang();
     })();
   </script>
 </body>
