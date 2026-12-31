@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اصنع عطرك | فيلفيتس بيرفيوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f1ea;--surface:#fff;--text:#1c1617;--muted:#6b5f61;
+        --accent:#5c1622;--gold:#b8925a;--line:#e8ddd0}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:"Cairo",sans-serif;
+       padding-bottom:132px;-webkit-tap-highlight-color:transparent}
+  header{background:var(--accent);color:#fff;padding:26px 20px 22px;text-align:center}
+  header h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+  header p{font-size:13px;opacity:.85;margin-top:6px}
+  main{padding:18px 16px 0;max-width:620px;margin:0 auto}
+  .sec{background:var(--surface);border-radius:16px;padding:16px;margin-bottom:14px;
+       box-shadow:0 2px 10px rgba(28,22,23,.05)}
+  .sec h2{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;
+       font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+  .opts{display:grid;gap:9px}
+  .opt{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;
+       transition:.15s;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .opt.on{border-color:var(--accent);background:#fdf8f3}
+  .opt .t{font-weight:700;font-size:14px}
+  .opt .s{font-size:12px;color:var(--muted);margin-top:3px}
+  .opt .p{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+  .slider{width:100%;margin-top:8px;accent-color:var(--accent)}
+  .val{font-weight:700;color:var(--accent)}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);
+       padding:11px 16px 14px;box-shadow:0 -4px 18px rgba(28,22,23,.08)}
+  .bar .row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;
+            max-width:620px;margin-inline:auto;gap:10px}
+  .bar .lab{font-size:11px;color:var(--muted);line-height:1.5}
+  .bar .price{font-size:21px;font-weight:800;color:var(--accent);white-space:nowrap}
+  .btn{display:block;width:100%;max-width:620px;margin-inline:auto;background:var(--accent);
+       color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-size:16px;
+       font-weight:700;cursor:pointer}
+  .note{font-size:11px;color:var(--muted);text-align:center;margin-top:7px;line-height:1.5}
+  .oils{display:grid;gap:8px;margin-top:4px}
+  .oil{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;cursor:pointer;
+       display:flex;justify-content:space-between;gap:10px}
+  .oil.on{border-color:var(--accent);background:#fdf8f3}
+  .oil .g{color:var(--accent);font-weight:700;font-size:12px;white-space:nowrap}
+  .btn2{display:block;width:100%;background:#fff;color:var(--accent);border:1.5px solid var(--accent);
+        border-radius:12px;padding:13px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
+  .q{margin-top:16px}.q:first-child{margin-top:0}
+  .q .qt{font-size:14px;font-weight:700;margin-bottom:9px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chip{border:1.5px solid var(--line);border-radius:10px;padding:11px 8px;font-size:13px;
+        text-align:center;cursor:pointer}
+  .chip.on{border-color:var(--accent);background:#fdf8f3;font-weight:700}
+  .res{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .res .big{font-size:17px;font-weight:800;color:var(--accent)}
+  .res .why{font-size:13px;color:var(--muted);line-height:1.8;margin-top:6px}
+  .hidden{display:none}
+  .demo{background:#fff8e9;border:1px dashed var(--gold);border-radius:14px;padding:14px;
+        margin-bottom:14px;font-size:12px;line-height:1.9;color:#5a4a33}
+  .demo b{color:var(--accent)}
+  .demo ul{margin:8px 0 0 0;padding-inline-start:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>اصنع عطرك</h1>
+  <p>اختار التركيز والخلطة والإزازة — وإحنا نجهّزه لك</p>
+</header>
+
+<main>
+
+  <div class="sec" id="quizSec">
+    <h2><span class="num">؟</span> مش عارف تختار؟</h2>
+    <p class="hint">جاوب ٤ أسئلة وأنا أقترح عليك خلطة على مزاجك.</p>
+    <button class="btn2" id="startQuiz">ابدأ الأسئلة</button>
+    <div id="quizBody" class="hidden"></div>
+  </div>
+
+  <div class="sec" id="secConc">
+    <h2><span class="num">1</span> اختار التركيز</h2>
+    <div class="opts" id="concs"></div>
+    <div class="hint" id="concHint"></div>
+  </div>
+
+  <div class="sec" id="secBlend">
+    <h2><span class="num">2</span> اختار الخلطة</h2>
+    <div class="opts" id="blends"></div>
+  </div>
+
+  <div class="sec hidden" id="secOils">
+    <h2><span class="num">3</span> اختار الزيوت</h2>
+    <div class="oils" id="oils"></div>
+    <div class="hint" id="oilHint">اختار زيت واحد أو اتنين.</div>
+  </div>
+
+  <div class="sec hidden" id="secRatio">
+    <h2><span class="num">4</span> نسبة الخلط</h2>
+    <div style="font-size:13px;margin-bottom:2px">
+      <b id="oilAName"></b>: <span class="val" id="gramsA"></span>
+      &nbsp;·&nbsp; <b id="oilBName"></b>: <span class="val" id="gramsB"></span>
+    </div>
+    <input type="range" class="slider" id="ratio" min="30" max="70" step="10" value="50">
+    <div class="hint">بتقدر تعدّل لحد ٣٠٪–٧٠٪ بس، عشان الخلطة ما تطلعش غريبة.</div>
+  </div>
+
+  <div class="sec" id="secQty">
+    <h2><span class="num">5</span> الكمية</h2>
+    <div style="font-size:13px">الزيت: <span class="val" id="gramsVal">20 جم</span> <span id="gramsName" style="color:var(--muted);font-size:12px"></span></div>
+    <input type="range" class="slider" id="grams" min="3" max="30" step="1" value="18">
+    <div class="hint" id="gramsHint"></div>
+  </div>
+
+  <div class="sec" id="secBottle">
+    <h2><span class="num">6</span> الإزازة</h2>
+    <div class="opts" id="bottles"></div>
+    <div style="font-size:12px;color:var(--muted);margin:14px 0 8px">المقاس</div>
+    <div class="opts" id="sizes"></div>
+  </div>
+
+  <div class="demo">
+    <b>داتا تجريبية</b> — الأرقام دي من السوق المصري، عدّلها بأرقامك لما تبقى جاهزة:
+    <ul>
+      <li>الكحول <span dir="ltr">0.15</span> ج/مل (إيثانول <span dir="ltr">96%</span>، اللتر من <span dir="ltr">90</span> لـ <span dir="ltr">148</span> ج)</li>
+      <li>الزيوت <span dir="ltr">18</span> ج/جم (الزيوت الرخيصة بتبدأ من <span dir="ltr">2–5</span> ج/جم)</li>
+      <li>الإزازة <span dir="ltr">30/50/100</span> مل: براند <span dir="ltr">55/75/95</span> — عادية <span dir="ltr">35/45/70</span></li>
+      <li>مصنعية التعبئة <span dir="ltr">50</span> ج</li>
+    </ul>
+  </div>
+
+</main>
+
+<div class="bar">
+  <div class="row">
+    <span class="lab" id="sumLab">—</span>
+    <span class="price" id="price">0 ج</span>
+  </div>
+  <button class="btn" id="order">اطلب على واتساب</button>
+  <div class="note">العطر بيتجهّز خلال ٢–٤ أسابيع قبل التسليم، عشان يثبت ويطلع صح.</div>
+</div>
+
+<script>
+/* ====== الأرقام: عدّلها من هنا ====== */
+const CONCS = [
+  {id:"cologne",  name:"كولون",   min:3,  max:5,  def:4,  note:"أخف حاجة · للنهار والحر"},
+  {id:"toilette", name:"تواليت",  min:8,  max:12, def:10, note:"متوسط · استخدام يومي"},
+  {id:"parfum",   name:"بارفان",  min:15, max:20, def:18, note:"أقوى · يثبت ساعات طويلة"},
+  {id:"extrait",  name:"إكستريه", min:25, max:30, def:27, note:"أقصى تركيز · للسهرات والمناسبات"}
+];
+
+const OILS = [
+  {id:"imperial", name:"إمبيريال فالي", note:"خشبي · عود ومسك",   perGram:18},
+  {id:"oajan",    name:"أوجان",          note:"شتوي · قرفة وعسل",  perGram:18},
+  {id:"rouge",    name:"روج ترافلجار",   note:"زهري فاكهي",        perGram:18},
+  {id:"bianco",   name:"بيانكو لاتيه",   note:"حلو · فانيليا",     perGram:18}
+];
+const BOTTLES = [
+  {id:"brand", name:"إزازة البراند", desc:"الجلاس الأصلية", price:{30:55,50:75,100:95}},
+  {id:"plain", name:"إزازة عادية",   desc:"جلاس بسيط",      price:{30:35,50:45,100:70}}
+];
+const ALCOHOL_PER_ML = 0.15;  // سعر مل الكحول (إيثانول 96%)
+const LABOR          = 50;    // مصنعية التعبئة
+const MAX_OIL_PCT    = 30;    // أقصى نسبة زيت مسموحة
+/* ================================== */
+
+const BLENDS = [
+  {id:"oriental", name:"شرقي دافئ",  oils:[["oajan",60],["imperial",40]]},
+  {id:"fruity",   name:"وردي فاكهي", oils:[["rouge",70],["bianco",30]]},
+  {id:"woody",    name:"خشبي هادي",  oils:[["imperial",50],["bianco",50]]},
+  {id:"custom",   name:"اعملها بنفسك", oils:null}
+];
+
+let state = {conc:"parfum", blend:"oriental", oils:[["oajan",60],["imperial",40]],
+             customOils:[], pct:18, bottle:"brand", size:100};
+const el = id => document.getElementById(id);
+const oilName = id => (OILS.find(o=>o.id===id)||{}).name || id;
+const oilPrice = id => (OILS.find(o=>o.id===id)||{}).perGram || 18;
+const concOf = () => CONCS.find(c=>c.id===state.conc);
+
+function currentOils(){ return state.oils; }
+function gramsNow(){ return Math.max(1, Math.round(state.size * state.pct / 100)); }
+
+function render(){
+  /* ---- التركيز ---- */
+  const c = concOf();
+  el("concs").innerHTML = CONCS.map(x=>`
+    <div class="opt ${state.conc===x.id?'on':''}" data-conc="${x.id}">
+      <div><div class="t">${x.name}</div><div class="s">${x.note}</div></div>
+      <div class="p"><span dir="ltr">${x.min}–${x.max}%</span></div>
+    </div>`).join("");
+  el("concHint").innerHTML = `التركيز = نسبة الزيت في الإزازة. <b>${c.name}</b> من <span dir="ltr">${c.min}%</span> لـ <span dir="ltr">${c.max}%</span>، وأقصى حاجة في أي عطر <span dir="ltr">${MAX_OIL_PCT}%</span>.`;
+
+  /* ---- الخلطة ---- */
+  el("blends").innerHTML = BLENDS.map(b=>`
+    <div class="opt ${state.blend===b.id?'on':''}" data-blend="${b.id}">
+      <div><div class="t">${b.name}</div>
+      <div class="s">${b.oils? b.oils.map(([id,pc])=>`${oilName(id)} <span dir="ltr">${pc}%</span>`).join(" + ") : "اختار الزيوت والنسبة انت"}</div></div>
+    </div>`).join("");
+
+  /* ---- الزيوت ---- */
+  el("secOils").classList.toggle("hidden", state.blend!=="custom");
+  if(state.blend==="custom"){
+    el("oils").innerHTML = OILS.map(o=>`
+      <div class="oil ${state.oils.some(x=>x[0]===o.id)?'on':''}" data-oil="${o.id}">
+        <div><b>${o.name}</b> <span style="color:var(--muted)">— ${o.note}</span></div>
+        <span class="g"><span dir="ltr">${o.perGram}</span> ج/جم</span>
+      </div>`).join("");
+    el("oilHint").textContent = state.oils.length===0 ? "اختار زيت واحد أو اتنين."
+      : (state.oils.length===1 ? "لو عايز، ضيف زيت تاني." : "");
+  }
+
+  /* ---- نسبة الخلط ---- */
+  const two = state.oils.length===2;
+  el("secRatio").classList.toggle("hidden", !two);
+  const g = gramsNow();
+  if(two){
+    const [a,b] = state.oils;
+    el("oilAName").textContent = oilName(a[0]);
+    el("oilBName").textContent = oilName(b[0]);
+    el("gramsA").innerHTML = `<span dir="ltr">${Math.round(g*a[1]/100)}</span> جم (<span dir="ltr">${a[1]}%</span>)`;
+    el("gramsB").innerHTML = `<span dir="ltr">${Math.round(g*b[1]/100)}</span> جم (<span dir="ltr">${b[1]}%</span>)`;
+    el("ratio").value = a[1];
+  }
+
+  /* ---- الكمية ---- */
+  el("grams").min = c.min;
+  el("grams").max = c.max;
+  el("grams").value = state.pct;
+  el("gramsVal").innerHTML = `<span dir="ltr">${g}</span> جم <span style="color:var(--muted);font-size:12px">(<span dir="ltr">${state.pct}%</span>)</span>`;
+  el("gramsHint").innerHTML = `<span dir="ltr">${g}</span> جم زيت في <span dir="ltr">${state.size}</span> مل — يعني <span dir="ltr">${state.pct}%</span> تركيز، والباقي كحول. حرّك لو عايز تعدّل جوه حدود <b>${c.name}</b>.`;
+  el("gramsName").textContent = `(${c.name})`;
+
+  /* ---- الإزازة ---- */
+  el("bottles").innerHTML = BOTTLES.map(b=>`
+    <div class="opt ${state.bottle===b.id?'on':''}" data-bottle="${b.id}">
+      <div><div class="t">${b.name}</div><div class="s">${b.desc}</div></div>
+      <div class="p"><span dir="ltr">${b.price[state.size]}</span> ج</div>
+    </div>`).join("");
+
+  el("sizes").innerHTML = [30,50,100].map(ml=>`
+    <div class="opt ${state.size===ml?'on':''}" data-size="${ml}">
+      <div><div class="t"><span dir="ltr">${ml}</span> مل</div></div>
+    </div>`).join("");
+
+  renumber();
+  updatePrice();
+}
+
+function renumber(){
+  let n=0;
+  ["secConc","secBlend","secOils","secRatio","secQty","secBottle"].forEach(id=>{
+    const sec=document.getElementById(id);
+    if(!sec || sec.classList.contains("hidden")) return;
+    n++;
+    const num=sec.querySelector(".num");
+    if(num) num.textContent=n;
+  });
+}
+
+function updatePrice(){
+  const oils = currentOils();
+  const g = gramsNow();
+  const oilCost = oils.reduce((s,[id,pc])=> s + g*(pc/100)*oilPrice(id), 0);
+  const alcoholMl = Math.max(0, state.size - g);
+  const bottle = BOTTLES.find(b=>b.id===state.bottle).price[state.size];
+  const total = Math.round((oilCost + alcoholMl*ALCOHOL_PER_ML + bottle + LABOR)/5)*5;
+
+  el("sumLab").innerHTML = `${concOf().name} · ${oils.map(([id,pc])=>`${oilName(id)} <span dir="ltr">${pc}%</span>`).join(" + ")}
+      · <span dir="ltr">${g}</span> جم (<span dir="ltr">${state.pct}%</span>) · <span dir="ltr">${state.size}</span> مل`;
+  el("price").innerHTML = `<span dir="ltr">${total}</span> ج`;
+  state.total = total;
+  state.oilsText = oils.map(([id,pc])=>`${oilName(id)} ${pc}%`).join(" + ");
+  state.grams = g;
+}
+
+document.addEventListener("click", e=>{
+  const cc = e.target.closest("[data-conc]");
+  if(cc){ state.conc = cc.dataset.conc; state.pct = concOf().def; render(); return; }
+
+  const b = e.target.closest("[data-blend]");
+  if(b){ state.blend=b.dataset.blend;
+         const bl = BLENDS.find(x=>x.id===state.blend);
+         if(bl.oils) state.oils = bl.oils.map(x=>[...x]);
+         else if(!state.oils.length) state.oils=[["imperial",100]];
+         render(); return; }
+
+  const o = e.target.closest("[data-oil]");
+  if(o){ const id=o.dataset.oil; const i=state.oils.findIndex(x=>x[0]===id);
+    if(i>=0) state.oils.splice(i,1);
+    else if(state.oils.length<2) state.oils.push([id, state.oils.length?50:100]);
+    if(state.oils.length===1) state.oils[0][1]=100;
+    render(); return; }
+
+  const bt = e.target.closest("[data-bottle]");
+  if(bt){ state.bottle=bt.dataset.bottle; render(); return; }
+
+  const s = e.target.closest("[data-size]");
+  if(s){ state.size=+s.dataset.size; render(); return; }
+});
+
+el("grams").addEventListener("input", e=>{
+  state.pct = Math.min(MAX_OIL_PCT, Math.max(1, +e.target.value));
+  render();
+});
+el("ratio").addEventListener("input", e=>{
+  const a=Math.min(70,Math.max(30,+e.target.value));
+  state.oils[0][1]=a; state.oils[1][1]=100-a; render();
+});
+
+el("order").addEventListener("click", ()=>{
+  const lines = [
+    "طلب عطر مخصص — فيلفيتس بيرفيوم",
+    "التركيز: "+concOf().name+" ("+state.pct+"%)",
+    "الخلطة: "+state.oilsText,
+    "كمية الزيت: "+state.grams+" جم",
+    "الإزازة: "+BOTTLES.find(b=>b.id===state.bottle).name+" — "+state.size+" مل",
+    "السعر التقديري: "+state.total+" ج",
+    "",
+    "ملاحظة: العطر بيتجهّز خلال ٢–٤ أسابيع قبل التسليم."
+  ].join("\n");
+  window.open("https://wa.me/201097625410?text="+encodeURIComponent(lines),"_blank","noopener");
+});
+
+/* ===== مساعد الاختيار ===== */
+const PERFUMES = [
+  {n:"سوفاج",f:"fresh"},{n:"إنفكتوس",f:"fresh"},{n:"ديور هوم",f:"fresh"},
+  {n:"أسد",f:"woody"},{n:"إمبيريال فالي",f:"woody"},
+  {n:"أوجان",f:"oriental"},{n:"خمرة",f:"oriental"},{n:"ون مليون",f:"oriental"},
+  {n:"بيانكو لاتيه",f:"gourmand"},{n:"يارا",f:"gourmand"},{n:"بلاك أوبيوم",f:"gourmand"},
+  {n:"روج ترافلجار",f:"floral"},{n:"لا في إي بيل",f:"floral"}
+];
+const FAM = {
+  fresh:    {name:"منعش",        oils:[["rouge",60],["imperial",40]], conc:"toilette", why:"نوتس حمضية وخفيفة، مريحة في الحر والنهار."},
+  woody:    {name:"خشبي",        oils:[["imperial",70],["bianco",30]], conc:"parfum",  why:"عود ومسك وخشب — رجالي وهادي ويثبت."},
+  oriental: {name:"شرقي دافئ",   oils:[["oajan",60],["imperial",40]], conc:"parfum",  why:"قرفة وعسل وعنبر — دافي وقوي في الليل."},
+  gourmand: {name:"حلو جورماند", oils:[["bianco",60],["oajan",40]], conc:"parfum",  why:"فانيليا وحليب — حلو وناعم وبيتحب بسرعة."},
+  floral:   {name:"زهري فاكهي",  oils:[["rouge",70],["bianco",30]], conc:"toilette", why:"ورد وكرز — أنثوي وجذاب."}
+};
+let quiz = {p:null, when:null, taste:null, power:null};
+
+function quizRender(){
+  el("quizBody").classList.remove("hidden");
+  el("startQuiz").classList.add("hidden");
+  const chips=(arr,key)=>arr.map(x=>`<div class="chip ${quiz[key]===x.v?'on':''}" data-q="${key}" data-v="${x.v}">${x.t}</div>`).join("");
+  let html=`
+    <div class="q"><div class="qt">1. أنهي برفان من دول بتحبه؟</div>
+      <div class="grid">${PERFUMES.map(p=>`<div class="chip ${quiz.p===p.n?'on':''}" data-q="p" data-v="${p.n}">${p.n}</div>`).join("")}</div></div>
+    <div class="q"><div class="qt">2. بتحبه امتى؟</div>
+      <div class="grid">${chips([{v:"day",t:"النهار"},{v:"night",t:"بالليل"},{v:"both",t:"الاتنين"}],"when")}</div></div>
+    <div class="q"><div class="qt">3. حلو ولا منعش؟</div>
+      <div class="grid">${chips([{v:"sweet",t:"حلو"},{v:"fresh",t:"منعش"},{v:"mix",t:"الاتنين"}],"taste")}</div></div>
+    <div class="q"><div class="qt">4. قوي ولا خفيف؟</div>
+      <div class="grid">${chips([{v:"strong",t:"قوي"},{v:"light",t:"خفيف"},{v:"mid",t:"متوسط"}],"power")}</div></div>`;
+  if(quiz.p && quiz.taste && quiz.power) html += quizResult();
+  el("quizBody").innerHTML = html;
+}
+
+function quizResult(){
+  let fam = PERFUMES.find(x=>x.n===quiz.p).f;
+  if(quiz.taste==="fresh" && (fam==="gourmand"||fam==="oriental")) fam="fresh";
+  if(quiz.taste==="sweet" && fam==="fresh") fam="gourmand";
+  if(quiz.taste==="mix" && fam==="gourmand") fam="floral";
+  const F=FAM[fam];
+  const concId = quiz.power==="strong" ? "extrait" : quiz.power==="light" ? "toilette" : F.conc;
+  const c = CONCS.find(x=>x.id===concId);
+  quiz.pick={oils:F.oils, conc:concId, pct:c.def, fam};
+  return `
+    <div class="res">
+      <div class="big">اقتراحي: ${F.name} — ${c.name}</div>
+      <div class="why">انت اخترت <b>${quiz.p}</b>، وده عطر ${F.name}. عشان كده أنسب حاجة عندنا:
+        <b>${F.oils.map(([id,pc])=>`${oilName(id)} <span dir="ltr">${pc}%</span>`).join(" + ")}</b>
+        بتركيز <b>${c.name}</b> (<span dir="ltr">${c.def}%</span>).
+        <br>${F.why}</div>
+      <button class="btn2" id="usePick">استخدم الاقتراح ده</button>
+      <div class="hint" style="margin-top:10px">مش متأكد؟ جرّبه <b>تيستر ٥ مل</b> الأول قبل ما تعمل ١٠٠ مل.</div>
+    </div>`;
+}
+
+document.addEventListener("click", e=>{
+  if(e.target.id==="startQuiz"){ quizRender(); return; }
+  const c = e.target.closest("[data-q]");
+  if(c){ quiz[c.dataset.q]=c.dataset.v; quizRender(); return; }
+  if(e.target.id==="usePick"){
+    const {oils,conc,pct}=quiz.pick;
+    state.blend="custom"; state.oils=oils.map(x=>[...x]); state.conc=conc; state.pct=pct;
+    render();
+    document.getElementById("secOils").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
+
+render();
+</script>
+</body></html>
